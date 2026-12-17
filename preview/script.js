@@ -39,7 +39,8 @@ function renderRole(i){
  current=Math.max(0,Math.min(DATA.roles.length-1,i)); const r=DATA.roles[current];
  $("#hud-year").textContent=r.year; $("#hud-ver").textContent=r.v;
  document.querySelectorAll("#rail button").forEach((b,j)=>b.classList.toggle("active",j===current));
- $("#role-panel").innerHTML=`<span class="mono">${r.v} · ${esc(r.dates)}</span><h3>${esc(r.org)}</h3><p><strong>${esc(r.role)}</strong></p><ul>${r.bullets.map(b=>`<li>${esc(b)}</li>`).join("")}</ul><div class="chips">${r.tools.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>${current===6?'<p class="mono">OTA progress 100% · ✓ All systems validated</p>':""}`;
+ const dom=DATA.domains.find(d=>d.id===r.domain);
+ $("#role-panel").innerHTML=`<span class="mono">${r.v} · ${esc(r.dates)}</span><h3>${esc(r.org)}</h3><p><strong>${esc(r.role)}</strong></p><ul>${r.bullets.map(b=>`<li>${esc(b)}</li>`).join("")}</ul><div class="chips">${r.tools.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div><p class="domain-note"><strong>${esc(dom.name)}.</strong> ${esc(dom.plain)}</p>${current===6?'<p class="mono">OTA progress 100% · ✓ All systems validated</p>':""}<div class="panel-foot">Version ${current+1} of 7<div class="panel-progress"><i style="width:${(current+1)/7*100}%"></i></div></div>`;
  selectDomain(r.domain,false);
  if(carApi) carApi.focus(r.domain,current);
 }
@@ -73,6 +74,7 @@ $("#statement").innerHTML=$("#statement").textContent.split(" ").map(w=>`<span>$
 $("#blf-btn").onclick=()=>{const lines=["0.000 CAN 0x18F Rx","1.240 UDS 0x22 request","2.510 DTC snapshot","3.900 OTA packet ack","4.200 PASS timestamp extracted"];let i=0;$("#blf-out").textContent="";const t=setInterval(()=>{$("#blf-out").textContent+=lines[i++]+"\n";if(i>=lines.length)clearInterval(t);},reduced?10:350);};
 $("#ignition").onclick=()=>{document.body.animate([{filter:"brightness(1)"},{filter:"brightness(1.25)"},{filter:"brightness(1)"}],{duration:reduced?1:900});setTimeout(()=>location.href="mailto:hello@manojkavikondala.com",reduced?10:950);};
 addEventListener("scroll",()=>{const h=document.documentElement;$("#progress").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";},{passive:true});
+document.querySelector(".packet-stream").innerHTML=Array.from({length:18},(_,i)=>`<span style="top:${8+(i%6)*12}px;animation-delay:${i*.16}s"></span>`).join("")+"<b aria-hidden=\"true\">▰▰</b>";
 renderRole(0);
 /* Fallback SVG, properly proportioned generic car */
 function fallback(){
@@ -93,7 +95,6 @@ if(window.gsap&&window.ScrollTrigger&&!mobile&&!reduced){
      .fromTo(".num-scene:nth-child(1) .from",{scale:1.18,opacity:1},{scale:.62,opacity:.4})
      .fromTo(".num-scene:nth-child(1) .to",{scale:.75,opacity:.45},{scale:1.05,opacity:1},"<");
   gsap.from(".num-scene:nth-child(2) .bar i",{scaleX:0,transformOrigin:"left",scrollTrigger:st(".num-scene:nth-child(2)")});
-  gsap.fromTo(".packet-stream span",{x:0,opacity:0},{x:()=>Math.min(520,innerWidth*.55),opacity:1,stagger:.12,scrollTrigger:st(".num-scene:nth-child(3)")});
   gsap.from(".regions div",{opacity:.3,y:24,stagger:.25,scrollTrigger:st(".num-scene:nth-child(4)")});
   gsap.to("#tool-strip",{x:()=>-Math.max(0,$("#tool-strip").scrollWidth-Math.min(innerWidth,1280)+40),ease:"none",
    scrollTrigger:{trigger:".tools",start:"top top",end:"bottom bottom",scrub:true,invalidateOnRefresh:true}});
@@ -126,7 +127,7 @@ async function init3D(){
   const fresnel=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,
    uniforms:{c:{value:new THREE.Color(0x38bdf8)}},
    vertexShader:"varying vec3 vN;varying vec3 vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalMatrix*normal;vV=-mv.xyz;gl_Position=projectionMatrix*mv;}",
-   fragmentShader:"uniform vec3 c;varying vec3 vN;varying vec3 vV;void main(){float f=pow(1.-abs(dot(normalize(vN),normalize(vV))),2.2);gl_FragColor=vec4(c,.08+f*.75);}"});
+   fragmentShader:"uniform vec3 c;varying vec3 vN;varying vec3 vV;void main(){float f=pow(1.-abs(dot(normalize(vN),normalize(vV))),2.2);gl_FragColor=vec4(c,.04+f*.58);}"});
   const draco=new DRACOLoader(); draco.setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/");
   const loader=new GLTFLoader(); loader.setDRACOLoader(draco);
   const gltf=await loader.loadAsync(MODEL_URL);
@@ -141,17 +142,19 @@ async function init3D(){
   if(size.z>size.x) wrap.rotation.y=Math.PI/2;
   wrap.position.y=(size.y*sc*.62)/2; car.add(wrap);
   model.traverse(o=>{ if(o.isMesh){ const n=(o.name||"").toLowerCase();
-    o.material=(n.includes("wheel")||n.includes("tire")||n.includes("tyre"))?new THREE.MeshStandardMaterial({color:0x111827,roughness:.8}):fresnel; }});
-  const mat=c=>new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.3,transparent:true,opacity:.95});
+    o.material=(n.includes("wheel")||n.includes("tire")||n.includes("tyre"))?new THREE.MeshStandardMaterial({color:0x0b1220,roughness:.65,metalness:.25}):fresnel;
+    if(!n.includes("wheel")){const edges=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,24),
+      new THREE.LineBasicMaterial({color:0x7dd3fc,transparent:true,opacity:.35}));o.add(edges);} }});
+  const mat=c=>new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.18,transparent:true,opacity:.86});
   const comps={};
   function part(id,geo,color,x,y,z){const m=new THREE.Mesh(geo,mat(color));m.position.set(x,y,z);m.userData.id=id;car.add(m);comps[id]=m;return m;}
-  part("ota",new THREE.BoxGeometry(.55,.14,.5),0x38bdf8,-.25,1.40,0);
+  part("ota",new THREE.BoxGeometry(.46,.12,.42),0x38bdf8,-.72,1.40,0);
   const ant=part("antenna",new THREE.CylinderGeometry(.015,.015,.42),0x38bdf8,-.55,1.62,0);
-  part("gateway",new THREE.BoxGeometry(.5,.3,.5),0x22d3a6,-.05,.52,0);
-  part("hvac",new THREE.BoxGeometry(.55,.36,.95),0x60a5fa,.72,.82,-.18);
+  part("gateway",new THREE.BoxGeometry(.42,.26,.42),0x22d3a6,.08,.50,0);
+  part("hvac",new THREE.BoxGeometry(.44,.3,.8),0x60a5fa,.82,.84,-.22);
   const steer=part("steering",new THREE.TorusGeometry(.21,.04,10,28),0xf59e0b,1.02,.86,.42); steer.rotation.y=.5;
   part("eps",new THREE.CylinderGeometry(.12,.12,.4,16),0xf59e0b,1.24,.38,.62);
-  part("body",new THREE.BoxGeometry(.8,.44,.1),0xa78bfa,-.38,.68,.84);
+  part("body",new THREE.BoxGeometry(.62,.36,.08),0xa78bfa,-.92,.68,.84);
   part("tailgate",new THREE.BoxGeometry(.12,.46,1.2),0xa78bfa,-2.30,.74,0);
   part("lighting",new THREE.BoxGeometry(.14,.18,1.25),0xfde68a,2.32,.60,0);
   part("tail",new THREE.BoxGeometry(.12,.16,1.2),0xef4444,-2.34,.66,0);
@@ -173,7 +176,7 @@ async function init3D(){
   function frame(){const r=stage.getBoundingClientRect(); renderer.setSize(r.width,r.height,false);
     camera.aspect=r.width/Math.max(1,r.height); camera.updateProjectionMatrix();
     const vf=camera.fov*Math.PI/180, hf=2*Math.atan(Math.tan(vf/2)*camera.aspect);
-    const dist=2.85/Math.sin(Math.min(vf,hf)/2); // car radius plus padding, whole car in frame
+    const dist=2.38/Math.sin(Math.min(vf,hf)/2); // car radius plus padding, whole car in frame
     camera.position.copy(camDir).multiplyScalar(dist).add(new THREE.Vector3(0,.72,0));
     camera.lookAt(0,.72,0);}
   frame(); addEventListener("resize",frame);
@@ -195,7 +198,7 @@ async function init3D(){
     // Nudge apart on screen so 44px markers never overlap, staying near anchors.
     for(let pass=0;pass<24;pass++)for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
       const a=pts[i],c=pts[j];let dx=c.x-a.x,dy=c.y-a.y,d=Math.hypot(dx,dy);
-      if(d<62){if(d<.01){dx=1;dy=.4;d=Math.hypot(dx,dy);}const push=(62-d)/2,ux=dx/d,uy=dy/d;
+      if(d<78){if(d<.01){dx=1;dy=.4;d=Math.hypot(dx,dy);}const push=(78-d)/2,ux=dx/d,uy=dy/d;
         a.x-=ux*push;a.y-=uy*push;c.x+=ux*push;c.y+=uy*push;}}
     pts.forEach(p=>{p.x=Math.max(24,Math.min(r.width-24,p.x));p.y=Math.max(24,Math.min(r.height-24,p.y));
       p.b.style.left=p.x+"px";p.b.style.top=p.y+"px";});}

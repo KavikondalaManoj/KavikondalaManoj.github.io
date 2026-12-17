@@ -12,108 +12,128 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://manojkavikondala.com/assets/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Manoj Kavikondala","jobTitle":"Senior Test Leader","worksFor":{"@type":"Organization","name":"KPIT Technologies"},"url":"https://manojkavikondala.com/","email":"hello@manojkavikondala.com","sameAs":["https://www.linkedin.com/in/kavikondala-manoj","https://github.com/KavikondalaManoj"]}</script>
 <link rel="stylesheet" href="style.css">
 </head><body>
-<a class="skip" href="#main">Skip to content</a>
-<div id="progress" aria-hidden="true"></div>
+<a class="skip" href="#main" data-en="Skip to content" data-ja="本文へスキップ">Skip to content</a>
 <header class="nav"><a class="logo" href="#top">Manoj<span>.</span>Kavikondala</a>
-<nav aria-label="Main" id="main-nav"><a href="#drive">Career drive</a><a href="#impact">Impact</a><a href="#tools">Tools</a><a href="#skills">Skills</a><a href="#about">About</a><a href="/resume.html">Resume</a><a href="#contact">Contact</a></nav><div class="toggles"><button id="lang-toggle" type="button" aria-label="Switch language">日本語</button><button id="theme-toggle" type="button" aria-label="Toggle day night">☀ Day</button></div></header>
+<nav aria-label="Main">
+<a href="#garage" data-en="Buddy Garage" data-ja="バディ・ガレージ">Buddy Garage</a>
+<a href="#impact" data-en="Impact" data-ja="実績">Impact</a>
+<a href="#tools" data-en="Tools" data-ja="ツール">Tools</a>
+<a href="#skills" data-en="Skills" data-ja="スキル">Skills</a>
+<a href="#about" data-en="About" data-ja="プロフィール">About</a>
+<a href="/resume.html" data-en="Resume" data-ja="履歴書">Resume</a>
+<a href="#contact" data-en="Contact" data-ja="連絡先">Contact</a></nav>
+<div class="lang" role="group" aria-label="Language"><button id="lang-en" class="on" type="button">EN</button><button id="lang-ja" type="button">日本語</button></div>
+</header>
 <main id="main">
-<section class="scene opening" id="top"><div class="hero-car" aria-hidden="true"><svg viewBox="0 0 900 360"><path d="M70 250 C90 190 170 175 260 165 C320 95 430 70 540 82 C650 94 720 150 800 180 C845 195 855 225 845 250 L760 255 A62 62 0 0 0 640 255 L300 255 A62 62 0 0 0 180 255 Z" fill="none" stroke="#38BDF8" stroke-width="3"/><circle cx="240" cy="258" r="52" fill="none" stroke="#E6EBF2" stroke-width="8"/><circle cx="700" cy="258" r="52" fill="none" stroke="#E6EBF2" stroke-width="8"/></svg></div>
- <div class="opening-text"><p class="eyebrow">Automotive validation, engineered</p>
- <h1>Manoj Kavikondala</h1>
- <p class="role">Senior Test Leader · Automotive HIL, OTA and SDV Validation</p>
- <p class="one">I make connected vehicle updates safe to ship.</p>
- <p class="sub">KPIT Technologies, supporting client Honda R&amp;D in Japan. 13+ years in automotive validation since 2013.</p>
- <div class="cta"><a class="btn primary" href="/resume.html">Download Resume</a><a class="btn" href="#drive">Explore my career ↓</a><a class="btn ghost" href="mailto:hello@manojkavikondala.com">Contact</a></div>
- <div class="gauges" aria-label="Key numbers">
-  <div class="gauge"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" style="--p:87"/></svg><strong>13+</strong><span>Years in automotive validation, since 2013</span></div>
-  <div class="gauge"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" style="--p:70"/></svg><strong>7</strong><span>Validation roles across employer and client programs</span></div>
-  <div class="gauge"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" style="--p:70"/></svg><strong>70%</strong><span>Manual validation work automated, current program</span></div>
-  <div class="gauge"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" style="--p:95"/></svg><strong>1,000+</strong><span>OTA test cycles reviewed per day, current program</span></div>
- </div></div>
-</section>
-
-<section class="drive-wrap" id="drive" aria-label="The career drive">
- <div class="drive-pin">
-  <div class="drive-head"><p class="eyebrow">The career drive</p><h2>One car. Seven versions of my career.</h2>
-  <p>Scroll. The car stays. The story moves, oldest to current.</p></div>
-  <div class="hud mono" aria-live="polite"><span id="hud-year">2013</span><span id="hud-ver">v1.0</span>
-   <div class="rail" id="rail" role="group" aria-label="Jump to role"></div></div>
-  <div class="car-stage" id="car-stage">
-   <canvas id="car3d" aria-label="3D X-ray car. Domains: OTA antenna, brakes, body, steering, HVAC, lighting, central gateway diagnostics."></canvas>
-   <div class="skeleton" id="skeleton" aria-hidden="true">Loading colourful digital twin...</div>
-   <div class="fallback" id="fallback" hidden></div>
-   <div id="hotspots"></div>
+<section class="hero" id="top">
+ <div class="hero-copy">
+  <p class="eyebrow" data-en="Anime Buddy Garage · Automotive validation" data-ja="アニメ・バディ・ガレージ · 自動車検証">Anime Buddy Garage · Automotive validation</p>
+  <h1>Manoj Kavikondala</h1>
+  <p class="role" data-en="Senior Test Leader · Automotive HIL, OTA and SDV Validation" data-ja="シニア・テスト・リーダー · 自動車HIL、OTA、SDV検証">Senior Test Leader · Automotive HIL, OTA and SDV Validation</p>
+  <p class="one" data-en="I make connected vehicle updates safe to ship." data-ja="コネクテッドカーのアップデートを、安全に出荷できるものにします。">I make connected vehicle updates safe to ship.</p>
+  <p class="sub" data-en="KPIT Technologies, supporting client Honda R&amp;D in Japan. 13+ years in automotive validation since 2013." data-ja="KPIT Technologies所属、日本でクライアントのHonda R&amp;Dを支援。2013年から13年以上の自動車検証経験。">KPIT Technologies, supporting client Honda R&amp;D in Japan. 13+ years in automotive validation since 2013.</p>
+  <div class="cta"><a class="btn primary" href="/resume.html" data-en="Download Resume" data-ja="履歴書を見る">Download Resume</a>
+  <a class="btn" href="#garage" data-en="Meet Buddy ↓" data-ja="バディに会う ↓">Meet Buddy ↓</a>
+  <a class="btn ghost" href="mailto:hello@manojkavikondala.com" data-en="Contact" data-ja="連絡する">Contact</a></div>
+  <div class="metrics">
+   <div><strong>13+</strong><span data-en="Years since 2013" data-ja="2013年からの年数">Years since 2013</span></div>
+   <div><strong>7</strong><span data-en="Validation roles" data-ja="検証ロール">Validation roles</span></div>
+   <div><strong>70%</strong><span data-en="Manual work automated" data-ja="手作業の自動化">Manual work automated</span></div>
+   <div><strong>1,000+</strong><span data-en="OTA cycles reviewed daily" data-ja="1日に確認するOTAサイクル">OTA cycles reviewed daily</span></div>
   </div>
-  <aside class="buddy" id="buddy" aria-live="polite">
-   <div class="buddy-avatar" aria-hidden="true"><div class="buddy-face"><span class="eye"></span><span class="eye"></span><span class="smile"></span></div><span class="buddy-badge" id="buddy-badge">HIL</span></div>
-   <div class="buddy-bubble"><strong id="buddy-title">Buddy guide</strong><p id="buddy-text"></p>
-   <div class="buddy-controls"><button type="button" id="buddy-prev">← Prev</button><button type="button" id="buddy-tour">▶ Buddy tour</button><button type="button" id="buddy-next">Next →</button></div></div>
-  </aside>
-  <article class="role-panel" id="role-panel" aria-live="polite"></article>
-  <div class="drive-actions"><button class="btn ghost" id="explore" type="button">Explore freely</button>
-  <span class="hint" id="explore-hint">Drag to rotate. Click a component or a button below.</span></div>
-  <div class="hotspot-buttons" id="hotspot-buttons" aria-label="Vehicle domains"></div>
-  <aside class="drawer" id="drawer" hidden><button class="close" id="drawer-close" aria-label="Close detail">×</button><h3 id="drawer-title"></h3><div id="drawer-body"></div></aside>
  </div>
- <div class="drive-steps" id="drive-steps" aria-hidden="true"></div>
+ <figure class="hero-art"><div class="car-img" role="img" aria-label="Futuristic generic electric car in a colorful garage with Buddy robot guide pointing to the OTA antenna"></div>
+ <figcaption data-en="Buddy will show you each work area, tenure by tenure." data-ja="バディが在籍期間ごとに担当領域をご案内します。">Buddy will show you each work area, tenure by tenure.</figcaption></figure>
 </section>
 
-<section class="mobile-timeline" aria-label="Career timeline"><h2>Career timeline</h2><div id="mobile-roles"></div></section>
-
-<section class="impact" id="impact">
- <div class="num-scene"><p class="big"><span class="from">4 hours</span> <span class="arrow">→</span> <span class="to">45 minutes</span></p><p>Engineering report turnaround after automation, current program.</p></div>
- <div class="num-scene"><p class="big">70%</p><div class="bar"><i style="width:70%"></i></div><p>Manual validation work automated, current program.</p></div>
- <div class="num-scene"><p class="big">1,000+</p><p>OTA test cycles reviewed per day, current program.</p><div class="packet-stream" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><b>▰▰</b></div></div>
- <div class="num-scene"><p class="big small">7 roles · 3 countries since 2013</p>
- <div class="regions"><div>Japan<small>Current program, Tokyo</small></div><div>Germany<small>HVAC programs, on-site</small></div><div>USA<small>Ford programs</small></div></div>
- <p>Brands validated for: BMW, Ford, Opel, Bentley, Honda.</p></div>
+<section class="garage" id="garage">
+ <div class="sec-head"><p class="eyebrow" data-en="Interactive career garage" data-ja="インタラクティブ・キャリア・ガレージ">Interactive career garage</p>
+ <h2 data-en="One car. Seven tenures. Buddy explains each work area." data-ja="1台の車。7つの在籍期間。バディが担当領域を説明します。">One car. Seven tenures. Buddy explains each work area.</h2>
+ <p data-en="Tap a badge or a glowing label on the car. Buddy, the panel and the highlight move together." data-ja="バッジ、または車の光るラベルをタップしてください。バディ、パネル、ハイライトが一緒に動きます。">Tap a badge or a glowing label on the car. Buddy, the panel and the highlight move together.</p></div>
+ <div class="badges" id="badges" role="group" aria-label="Career tenures"></div>
+ <div class="garage-grid">
+  <div class="stage" id="stage">
+   <div class="car-img stage-img" role="img" aria-label="Futuristic car with labeled work areas: HIL, lighting, HVAC, EPS, body and OTA"></div>
+   <div id="labels"></div>
+  </div>
+  <div class="side">
+   <div class="buddy" id="buddy" aria-live="polite">
+    <div class="buddy-img" role="img" aria-label="Buddy robot guide"></div>
+    <div class="bubble"><span class="buddy-badge" id="buddy-badge">OTA</span><strong id="buddy-title">Buddy</strong><p id="buddy-text"></p>
+    <div class="buddy-controls"><button type="button" id="prev" data-en="← Prev" data-ja="← 前へ">← Prev</button>
+    <button type="button" id="tour" data-en="▶ Buddy tour" data-ja="▶ バディ・ツアー">▶ Buddy tour</button>
+    <button type="button" id="next" data-en="Next →" data-ja="次へ →">Next →</button></div></div>
+   </div>
+   <article class="role-panel" id="role-panel" aria-live="polite"></article>
+  </div>
+ </div>
 </section>
 
-<section class="statement"><p id="statement">Automate the repetitive, so engineers focus on what matters.</p></section>
-
-<section class="tools" id="tools"><div class="tools-pin"><h2>Tools I built</h2><p>Problem, solution, result. Openly, with GitHub links.</p>
-<div class="tool-strip" id="tool-strip"></div>
-<p class="case-links">Case studies: <a href="/projects/python-reporting-pipeline.html">Python reporting pipeline</a> · <a href="/projects/ota-rollback-validation.html">OTA rollback validation</a> · <a href="/projects/hil-commissioning.html">HIL commissioning</a></p>
-<div class="blf mono" aria-label="BLF mini demo"><button class="btn ghost" id="blf-btn" type="button">Run demo scan</button><pre id="blf-out">BLF log ready.</pre></div>
+<section class="impact" id="impact"><div class="sec-head"><p class="eyebrow" data-en="Impact" data-ja="実績">Impact</p>
+<h2 data-en="Numbers with scope, not slogans." data-ja="スローガンではなく、範囲を示した数字。">Numbers with scope, not slogans.</h2></div>
+<div class="impact-grid">
+ <div class="icard c1"><p class="big nowrap">4 hours → 45 minutes</p><p data-en="Engineering report turnaround after automation, current program." data-ja="自動化後のエンジニアリングレポート作成時間、現在のプログラム。">Engineering report turnaround after automation, current program.</p></div>
+ <div class="icard c2"><p class="big">70%</p><div class="bar"><i></i></div><p data-en="Manual validation work automated, current program." data-ja="手作業の検証業務の自動化、現在のプログラム。">Manual validation work automated, current program.</p></div>
+ <div class="icard c3"><p class="big">1,000+</p><div class="packets" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div><p data-en="OTA test cycles reviewed per day, current program." data-ja="1日に確認するOTAテストサイクル、現在のプログラム。">OTA test cycles reviewed per day, current program.</p></div>
+ <div class="icard c4"><p class="big small" data-en="7 roles · 3 countries since 2013" data-ja="2013年から7つのロール · 3か国">7 roles · 3 countries since 2013</p>
+ <div class="regions"><div>Japan<small data-en="Current program" data-ja="現在のプログラム">Current program</small></div><div>Germany<small data-en="HVAC programs" data-ja="HVACプログラム">HVAC programs</small></div><div>USA<small data-en="Ford programs" data-ja="Fordプログラム">Ford programs</small></div></div>
+ <p data-en="Brands validated for: BMW, Ford, Opel, Bentley, Honda." data-ja="検証対象ブランド: BMW、Ford、Opel、Bentley、Honda。">Brands validated for: BMW, Ford, Opel, Bentley, Honda.</p></div>
 </div></section>
 
-<section class="skills" id="skills"><h2>Skills diagnostic scan</h2>
-<div class="filters" id="skill-filters"></div><div class="term mono"><div id="term-lines"></div><p id="term-foot">All systems PASS.</p></div>
-<div class="plain" id="skills-plain"></div></section>
+<section class="statement"><p data-en="Automate the repetitive, so engineers focus on what matters." data-ja="繰り返し作業を自動化し、エンジニアが重要なことに集中できるようにする。">Automate the repetitive, so engineers focus on what matters.</p></section>
 
-<section class="creds" id="credentials"><h2>Credentials</h2>
-<div class="cred-grid"><div><h3>Certifications</h3><ul id="cert-list"></ul></div>
-<div><h3>Courses and programs</h3><ul id="course-list"></ul></div></div>
-</section>
+<section class="tools" id="tools"><div class="sec-head"><p class="eyebrow" data-en="Engineering toolbox" data-ja="エンジニアリング・ツールボックス">Engineering toolbox</p>
+<h2 data-en="Tools I built" data-ja="開発したツール">Tools I built</h2>
+<p data-en="Problem, solution and honest result. Only measured results are claimed." data-ja="課題、解決策、正直な結果。測定した結果だけを記載します。">Problem, solution and honest result. Only measured results are claimed.</p></div>
+<div class="tool-grid" id="tool-grid"></div>
+<p class="case-links"><span data-en="Case studies:" data-ja="ケーススタディ:">Case studies:</span>
+<a href="/projects/python-reporting-pipeline.html" data-en="Python reporting pipeline" data-ja="Pythonレポートパイプライン">Python reporting pipeline</a> ·
+<a href="/projects/ota-rollback-validation.html" data-en="OTA rollback validation" data-ja="OTAロールバック検証">OTA rollback validation</a> ·
+<a href="/projects/hil-commissioning.html" data-en="HIL commissioning" data-ja="HILコミッショニング">HIL commissioning</a></p>
+<div class="blf"><button class="btn ghost" id="blf-btn" type="button" data-en="Run BLF demo scan" data-ja="BLFデモスキャンを実行">Run BLF demo scan</button>
+<pre id="blf-out" aria-live="polite">BLF log ready.</pre></div></section>
 
-<section class="about" id="about"><div class="mk" aria-label="Photo placeholder MK">MK</div>
-<div><h2>About</h2>
-<p>I lead OTA and SOTA/FOTA validation at KPIT Technologies, supporting client Honda R&amp;D in Japan. My work sits where embedded systems, test automation and release engineering meet.</p>
-<p>The journey runs across 7 roles and 3 countries since 2013: Techwagon, KPIT Ford programs, BHTC in Germany, Nexteer EPS, Brose body electronics, ZF HIL, and now connected vehicle OTA.</p>
-<p>Automate the repetitive, so engineers focus on what matters.</p>
-<p><strong>Education:</strong> B.E. Electronics and Communications, JNTUH Hyderabad, completed 17 May 2012. MUJ Online MBA, Project Management and Analytics and Data Science, in progress May 2026 to May 2028.</p>
-<p><strong>Languages:</strong> Working language English only. Japanese beginner, learning in progress, not certified.</p>
+<section class="skills" id="skills"><div class="sec-head"><p class="eyebrow" data-en="Diagnostic scan" data-ja="診断スキャン">Diagnostic scan</p>
+<h2 data-en="Skills, all systems PASS" data-ja="スキル、全システムPASS">Skills, all systems PASS</h2></div>
+<div class="filters" id="skill-filters"></div><div class="term" id="term"></div></section>
+
+<section class="creds" id="credentials"><div class="sec-head"><p class="eyebrow" data-en="Credentials" data-ja="資格">Credentials</p>
+<h2 data-en="Certifications and courses" data-ja="認定資格とコース">Certifications and courses</h2></div>
+<div class="cred-grid">
+<div><h3 data-en="Certifications" data-ja="認定資格">Certifications</h3><ul class="badges-list" id="cert-list"></ul></div>
+<div><h3 data-en="Courses and programs" data-ja="コースとプログラム">Courses and programs</h3><ul class="badges-list" id="course-list"></ul></div>
 </div></section>
 
-<section class="writing"><h2>Writing</h2><div class="cards">
-<a class="card" href="/articles/uds-diagnostics.html"><h3>UDS diagnostics</h3><p>DTC triage and diagnostic validation, in plain English with technical depth.</p></a>
-<a class="card" href="/articles/aspice-traceability.html"><h3>ASPICE traceability</h3><p>Why traceability saves time in impact analysis, audits and regression scoping.</p></a></div></section>
+<section class="about" id="about"><div class="buddy-img about-buddy" role="img" aria-label="Buddy robot guide"></div><div>
+<p class="eyebrow" data-en="About" data-ja="プロフィール">About</p>
+<h2 data-en="Validation leader, automation builder." data-ja="検証リーダー、自動化ビルダー。">Validation leader, automation builder.</h2>
+<p data-en="I lead OTA and SOTA/FOTA validation at KPIT Technologies, supporting client Honda R&amp;D in Japan. My work sits where embedded systems, test automation and release engineering meet." data-ja="KPIT TechnologiesでOTAおよびSOTA/FOTA検証をリードし、日本でクライアントのHonda R&amp;Dを支援しています。組み込みシステム、テスト自動化、リリースエンジニアリングが交わる領域で働いています。">I lead OTA and SOTA/FOTA validation at KPIT Technologies, supporting client Honda R&amp;D in Japan. My work sits where embedded systems, test automation and release engineering meet.</p>
+<p data-en="The journey runs across 7 roles and 3 countries since 2013: Techwagon, KPIT Ford programs, BHTC in Germany, Nexteer EPS, Brose body electronics, ZF HIL, and now connected vehicle OTA." data-ja="2013年から7つのロール、3か国にわたる歩みです。Techwagon、KPIT Fordプログラム、ドイツのBHTC、Nexteer EPS、Broseボディエレクトロニクス、ZF HIL、そして現在のコネクテッドカーOTAです。">The journey runs across 7 roles and 3 countries since 2013: Techwagon, KPIT Ford programs, BHTC in Germany, Nexteer EPS, Brose body electronics, ZF HIL, and now connected vehicle OTA.</p>
+<p><strong data-en="Education:" data-ja="学歴:">Education:</strong> <span data-en="B.E. Electronics and Communications, JNTUH Hyderabad, completed 17 May 2012. MUJ Online MBA, Project Management and Analytics and Data Science, in progress May 2026 to May 2028." data-ja="電子通信工学学士、JNTUH Hyderabad、2012年5月17日修了。MUJ Online MBA、プロジェクトマネジメントとアナリティクスおよびデータサイエンス、2026年5月から2028年5月まで履修中。">B.E. Electronics and Communications, JNTUH Hyderabad, completed 17 May 2012. MUJ Online MBA, Project Management and Analytics and Data Science, in progress May 2026 to May 2028.</span></p>
+<p><strong data-en="Languages:" data-ja="言語:">Languages:</strong> <span data-en="Working language English only. Japanese beginner, learning in progress, not certified." data-ja="業務言語は英語のみ。日本語は初級で学習中、資格は未取得です。">Working language English only. Japanese beginner, learning in progress, not certified.</span></p>
+</div></section>
 
-<section class="contact" id="contact"><p class="eyebrow">Ending</p><h2>Start the engine</h2>
-<p>For professional enquiries about automotive validation, HIL, OTA testing or test automation.</p>
-<button class="btn primary big-btn" id="ignition" type="button">Start the engine: email me</button>
-<div class="contact-links"><a href="mailto:hello@manojkavikondala.com">hello@manojkavikondala.com</a><span aria-hidden="true">·</span><a href="https://www.linkedin.com/in/kavikondala-manoj">LinkedIn</a><span aria-hidden="true">·</span><a href="https://github.com/KavikondalaManoj">GitHub</a><span aria-hidden="true">·</span><a href="/resume.html">Resume</a></div>
+<section class="writing"><div class="sec-head"><p class="eyebrow" data-en="Writing" data-ja="記事">Writing</p>
+<h2 data-en="Articles from the garage" data-ja="ガレージからの記事">Articles from the garage</h2></div>
+<div class="cards">
+<a class="card" href="/articles/uds-diagnostics.html"><h3 data-en="UDS diagnostics" data-ja="UDS診断">UDS diagnostics</h3><p data-en="DTC triage and diagnostic validation, in plain English with technical depth." data-ja="DTCトリアージと診断検証を、平易な言葉と技術的な深さで解説します。">DTC triage and diagnostic validation, in plain English with technical depth.</p></a>
+<a class="card" href="/articles/aspice-traceability.html"><h3 data-en="ASPICE traceability" data-ja="ASPICEトレーサビリティ">ASPICE traceability</h3><p data-en="Why traceability saves time in impact analysis, audits and regression scoping." data-ja="トレーサビリティが影響分析、監査、回帰範囲の決定で時間を節約する理由。">Why traceability saves time in impact analysis, audits and regression scoping.</p></a>
+</div></section>
+
+<section class="contact" id="contact"><div class="buddy-img contact-buddy" role="img" aria-label="Buddy robot guide"></div>
+<p class="eyebrow" data-en="Ending" data-ja="最後に">Ending</p>
+<h2 data-en="Start the engine" data-ja="エンジンを始動">Start the engine</h2>
+<p data-en="For professional enquiries about automotive validation, HIL, OTA testing or test automation." data-ja="自動車検証、HIL、OTAテスト、テスト自動化に関する業務連絡はこちらへ。">For professional enquiries about automotive validation, HIL, OTA testing or test automation.</p>
+<button class="btn primary big-btn" id="ignition" type="button" data-en="Start the engine: email me" data-ja="エンジンを始動: メールする">Start the engine: email me</button>
+<div class="contact-links"><a href="mailto:hello@manojkavikondala.com">hello@manojkavikondala.com</a><a href="https://www.linkedin.com/in/kavikondala-manoj">LinkedIn</a><a href="https://github.com/KavikondalaManoj">GitHub</a><a href="/resume.html" data-en="Resume" data-ja="履歴書">Resume</a></div>
 </section>
 </main>
-<footer><p>© 2026 Manoj Kavikondala · Preview car: Fin-back hypercar prototype, CC0, 3DAssets.dev</p>
-<p class="foot-links"><a href="mailto:hello@manojkavikondala.com">hello@manojkavikondala.com</a><span aria-hidden="true">·</span><a href="https://www.linkedin.com/in/kavikondala-manoj">LinkedIn</a><span aria-hidden="true">·</span><a href="https://github.com/KavikondalaManoj">GitHub</a></p>
+<footer><p>© 2026 Manoj Kavikondala</p>
+<p class="foot-links"><a href="mailto:hello@manojkavikondala.com">hello@manojkavikondala.com</a><a href="https://www.linkedin.com/in/kavikondala-manoj">LinkedIn</a><a href="https://github.com/KavikondalaManoj">GitHub</a></p>
 <a class="gear" href="#top" aria-label="Back to top">⚙ ↑</a></footer>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="script.js"></script>
+<script src="script.js"></script>
 </body></html>

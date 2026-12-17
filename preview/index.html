@@ -46,8 +46,20 @@
    <div><strong>1,000+</strong><span data-en="OTA cycles reviewed daily" data-ja="1日に確認するOTAサイクル">OTA cycles reviewed daily</span></div>
   </div>
  </div>
- <figure class="hero-art"><div class="car-img" role="img" aria-label="Futuristic generic electric car in a colorful garage with Buddy robot guide pointing to the OTA antenna"></div>
- <figcaption data-en="Buddy will show you each work area, tenure by tenure." data-ja="バディが在籍期間ごとに担当領域をご案内します。">Buddy will show you each work area, tenure by tenure.</figcaption></figure>
+ <aside class="hero-hub" aria-label="Buddy information hub preview">
+  <div class="buddy-cutout buddy-wave" role="img" aria-label="Buddy robot waving hello"></div>
+  <div class="hub-preview">
+   <p class="hub-kicker" data-en="Buddy Information Hub" data-ja="バディ情報ハブ">Buddy Information Hub</p>
+   <h2 data-en="Hi, I am Buddy. I explain Manoj's work, tenure by tenure." data-ja="こんにちは、バディです。マノジの仕事を在籍期間ごとに説明します。">Hi, I am Buddy. I explain Manoj's work, tenure by tenure.</h2>
+   <p data-en="Start with the current OTA role, then travel back through HIL, body, steering, HVAC and lighting. The interactive car is in the garage below, shown once with purpose." data-ja="現在のOTAロールから始め、HIL、ボディ、ステアリング、HVAC、ライティングへさかのぼります。インタラクティブな車は下のガレージに一度だけ表示します。">Start with the current OTA role, then travel back through HIL, body, steering, HVAC and lighting. The interactive car is in the garage below, shown once with purpose.</p>
+   <dl class="hub-facts">
+    <div><dt data-en="Current tenure" data-ja="現在の在籍期間">Current tenure</dt><dd data-en="Oct 2023 to present · Japan" data-ja="2023年10月から現在 · 日本">Oct 2023 to present · Japan</dd></div>
+    <div><dt data-en="Work area" data-ja="担当領域">Work area</dt><dd data-en="Connected Vehicle OTA" data-ja="コネクテッドカーOTA">Connected Vehicle OTA</dd></div>
+    <div><dt data-en="Employer / client" data-ja="雇用主 / クライアント">Employer / client</dt><dd>KPIT Technologies / Honda R&amp;D</dd></div>
+   </dl>
+   <a class="btn primary" href="#garage" data-en="Open Buddy Garage ↓" data-ja="バディ・ガレージを開く ↓">Open Buddy Garage ↓</a>
+  </div>
+ </aside>
 </section>
 
 <section class="garage" id="garage">
@@ -61,14 +73,28 @@
    <div id="labels"></div>
   </div>
   <div class="side">
-   <div class="buddy" id="buddy" aria-live="polite">
-    <div class="buddy-img" role="img" aria-label="Buddy robot guide"></div>
-    <div class="bubble"><span class="buddy-badge" id="buddy-badge">OTA</span><strong id="buddy-title">Buddy</strong><p id="buddy-text"></p>
-    <div class="buddy-controls"><button type="button" id="prev" data-en="← Prev" data-ja="← 前へ">← Prev</button>
+   <article class="buddy-hub" id="buddy-hub" aria-live="polite">
+    <div class="hub-head">
+     <div class="buddy-cutout buddy-point" role="img" aria-label="Buddy robot pointing to the selected work area information"></div>
+     <div>
+      <p class="hub-kicker" data-en="Buddy Information Hub" data-ja="バディ情報ハブ">Buddy Information Hub</p>
+      <div class="hub-badges"><span class="buddy-badge" id="buddy-badge">OTA</span><span class="hub-version" id="hub-version">v7.0</span></div>
+      <h3 id="hub-work">Connected Vehicle OTA</h3>
+      <p class="hub-speech" id="buddy-text"></p>
+     </div>
+    </div>
+    <dl class="hub-grid">
+     <div><dt data-en="Tenure" data-ja="在籍期間">Tenure</dt><dd id="hub-dates"></dd></div>
+     <div><dt data-en="Employer / client" data-ja="雇用主 / クライアント">Employer / client</dt><dd id="hub-org"></dd></div>
+     <div class="wide"><dt data-en="Role" data-ja="ロール">Role</dt><dd id="hub-role"></dd></div>
+     <div class="wide"><dt data-en="What Manoj validated" data-ja="マノジが検証した内容">What Manoj validated</dt><dd><ul id="hub-bullets"></ul></dd></div>
+     <div class="wide"><dt data-en="Tools" data-ja="ツール">Tools</dt><dd><div class="chips" id="hub-tools"></div></dd></div>
+     <div class="wide impact-line"><dt data-en="Impact / evidence" data-ja="実績 / 根拠">Impact / evidence</dt><dd id="hub-impact"></dd></div>
+    </dl>
+    <div class="buddy-controls"><button type="button" id="prev" data-en="← Prev tenure" data-ja="← 前の期間">← Prev tenure</button>
     <button type="button" id="tour" data-en="▶ Buddy tour" data-ja="▶ バディ・ツアー">▶ Buddy tour</button>
-    <button type="button" id="next" data-en="Next →" data-ja="次へ →">Next →</button></div></div>
-   </div>
-   <article class="role-panel" id="role-panel" aria-live="polite"></article>
+    <button type="button" id="next" data-en="Next tenure →" data-ja="次の期間 →">Next tenure →</button></div>
+   </article>
   </div>
  </div>
 </section>
@@ -108,7 +134,7 @@
 <div><h3 data-en="Courses and programs" data-ja="コースとプログラム">Courses and programs</h3><ul class="badges-list" id="course-list"></ul></div>
 </div></section>
 
-<section class="about" id="about"><div class="buddy-img about-buddy" role="img" aria-label="Buddy robot guide"></div><div>
+<section class="about" id="about"><div class="buddy-cutout buddy-wrench about-buddy" role="img" aria-label="Buddy robot holding a glowing wrench"></div><div>
 <p class="eyebrow" data-en="About" data-ja="プロフィール">About</p>
 <h2 data-en="Validation leader, automation builder." data-ja="検証リーダー、自動化ビルダー。">Validation leader, automation builder.</h2>
 <p data-en="I lead OTA and SOTA/FOTA validation at KPIT Technologies, supporting client Honda R&amp;D in Japan. My work sits where embedded systems, test automation and release engineering meet." data-ja="KPIT TechnologiesでOTAおよびSOTA/FOTA検証をリードし、日本でクライアントのHonda R&amp;Dを支援しています。組み込みシステム、テスト自動化、リリースエンジニアリングが交わる領域で働いています。">I lead OTA and SOTA/FOTA validation at KPIT Technologies, supporting client Honda R&amp;D in Japan. My work sits where embedded systems, test automation and release engineering meet.</p>
@@ -124,7 +150,7 @@
 <a class="card" href="/articles/aspice-traceability.html"><h3 data-en="ASPICE traceability" data-ja="ASPICEトレーサビリティ">ASPICE traceability</h3><p data-en="Why traceability saves time in impact analysis, audits and regression scoping." data-ja="トレーサビリティが影響分析、監査、回帰範囲の決定で時間を節約する理由。">Why traceability saves time in impact analysis, audits and regression scoping.</p></a>
 </div></section>
 
-<section class="contact" id="contact"><div class="buddy-img contact-buddy" role="img" aria-label="Buddy robot guide"></div>
+<section class="contact" id="contact"><div class="buddy-cutout buddy-contact contact-buddy" role="img" aria-label="Buddy robot giving thumbs up beside an email icon"></div>
 <p class="eyebrow" data-en="Ending" data-ja="最後に">Ending</p>
 <h2 data-en="Start the engine" data-ja="エンジンを始動">Start the engine</h2>
 <p data-en="For professional enquiries about automotive validation, HIL, OTA testing or test automation." data-ja="自動車検証、HIL、OTAテスト、テスト自動化に関する業務連絡はこちらへ。">For professional enquiries about automotive validation, HIL, OTA testing or test automation.</p>

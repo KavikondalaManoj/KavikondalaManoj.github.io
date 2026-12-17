@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OTA rollback validation | Manoj Kavikondala</title><meta name="description" content="Why OTA rollback must be tested as a first-class path, covering version mismatch, dependency and stale data failures.">
+<link rel="canonical" href="https://manojkavikondala.com/projects/ota-rollback-validation.html">
+<meta property="og:title" content="OTA rollback validation | Manoj Kavikondala"><meta property="og:description" content="Why OTA rollback must be tested as a first-class path, covering version mismatch, dependency and stale data failures.">
+<meta property="og:url" content="https://manojkavikondala.com/projects/ota-rollback-validation.html"><meta property="og:type" content="article">
+<meta property="og:image" content="https://manojkavikondala.com/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css">
+</head><body>
+<header><nav class="wrap"><a href="/" class="logo">Manoj Kavikondala<span>.</span></a>
+<div class="links"><a href="/#about">About</a><a href="/#experience">Experience</a><a href="/#projects">Projects</a><a href="/#articles">Articles</a><a href="/#education">Education</a><a href="/resume.html">Profile</a></div>
+<a href="/#contact" class="btn btn-primary">Contact</a></nav></header>
+<main><article><h1>OTA rollback validation</h1><p class="meta">Project case study · OTA validation · Updated 17 December 2026</p>
+<h2>Problem</h2><p>Most OTA testing focuses on the happy path update. Rollback is where systems break quietly: one module stays on new firmware while dependents revert, versions and dependencies mismatch, and calibration or stored data no longer matches the software reading it.</p>
+<h2>My role</h2><p>As Senior Test Leader for connected vehicle OTA validation, I treat rollback as a first-class test path in release validation, not an afterthought.</p>
+<div class="diagram"><strong>Rollback states to verify:</strong> update applied → failure injected → rollback triggered → versions consistent → data migrated or safely discarded → vehicle functions verified</div>
+<h2>What to test</h2><ul><li>Module-by-module version consistency after rollback.</li><li>Dependency checks between software, calibration and configuration data.</li><li>Stale data and data-format mismatch handling.</li><li>Interrupted rollback, power loss and retry behaviour.</li><li>Diagnostic trouble codes raised, aged and cleared correctly.</li></ul>
+<h2>Automation</h2><p>Python automation supports review of 1,000+ OTA test cycles per day, flagging version mismatches and abnormal verdict patterns for engineer review.</p>
+<h2>Result</h2><p>Rollback paths are covered in release validation with traceable verdicts, reducing the risk of mixed-version vehicles reaching customers.</p><div class="note">Client details are generalized. No proprietary data, logs or screenshots are shown. <a href="/#projects">Back to projects</a> · <a href="https://www.linkedin.com/in/kavikondala-manoj">LinkedIn</a></div></article></main>
+<footer><div class="wrap"><span>© 2026 Manoj Kavikondala. Last updated 17 December 2026.</span><span><a href="https://www.linkedin.com/in/kavikondala-manoj">LinkedIn</a> · <a href="https://github.com/KavikondalaManoj">GitHub</a></span></div></footer>
+</body></html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python reporting pipeline, 4 hours to 45 minutes | Manoj Kavikondala</title><meta name="description" content="Case study: Python pipeline cutting validation report turnaround from 4 hours to under 45 minutes.">
+<link rel="canonical" href="https://manojkavikondala.com/projects/python-reporting-pipeline.html">
+<meta property="og:title" content="Python reporting pipeline, 4 hours to 45 minutes | Manoj Kavikondala"><meta property="og:description" content="Case study: Python pipeline cutting validation report turnaround from 4 hours to under 45 minutes.">
+<meta property="og:url" content="https://manojkavikondala.com/projects/python-reporting-pipeline.html"><meta property="og:type" content="article">
+<meta property="og:image" content="https://manojkavikondala.com/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css">
+</head><body>
+<header><nav class="wrap"><a href="/" class="logo">Manoj Kavikondala<span>.</span></a>
+<div class="links"><a href="/#about">About</a><a href="/#experience">Experience</a><a href="/#projects">Projects</a><a href="/#articles">Articles</a><a href="/#education">Education</a><a href="/resume.html">Profile</a></div>
+<a href="/#contact" class="btn btn-primary">Contact</a></nav></header>
+<main><article><h1>Python reporting pipeline, 4 hours to 45 minutes</h1><p class="meta">Project case study · Python automation · Updated 17 December 2026</p>
+<h2>Problem</h2><p>Validation teams were spending about 4 hours turning bus logs and test results into engineering reports. Manual extraction was slow, inconsistent between engineers, and hard to scale across thousands of test cycles.</p>
+<h2>My role</h2><p>I designed and built a Python reporting pipeline for validation reporting, covering log ingestion, normalization, aggregation, report generation and distribution.</p>
+<div class="diagram"><strong>Pipeline:</strong> BLF and CSV logs → normalization to a common schema → aggregation of test cycles → templated report → scheduled distribution</div>
+<h2>Approach</h2><ul><li>Ingest Vector BLF and CSV logs from test benches and vehicles.</li><li>Normalize signals, timestamps and verdicts into one schema.</li><li>Aggregate pass, fail and inconclusive results across cycles.</li><li>Generate templated engineering reports with summary and detail views.</li><li>Distribute on schedule so teams start from the same numbers.</li></ul>
+<h2>Tools</h2><p>Python, BLF log parsing, CSV processing, templated reporting, CI/CD principles.</p>
+<h2>Result</h2><p>Report turnaround fell from 4 hours to under 45 minutes. The same automation approach supports review of 1,000+ OTA test cycles per day in my current program, and Python frameworks have automated about 70% of manual validation work there.</p>
+<h2>Lessons</h2><p>Define the schema first, keep raw logs immutable, and make every number in the report traceable back to a source cycle.</p><div class="note">Client details are generalized. No proprietary data, logs or screenshots are shown. <a href="/#projects">Back to projects</a> · <a href="https://www.linkedin.com/in/kavikondala-manoj">LinkedIn</a></div></article></main>
+<footer><div class="wrap"><span>© 2026 Manoj Kavikondala. Last updated 17 December 2026.</span><span><a href="https://www.linkedin.com/in/kavikondala-manoj">LinkedIn</a> · <a href="https://github.com/KavikondalaManoj">GitHub</a></span></div></footer>
+</body></html>

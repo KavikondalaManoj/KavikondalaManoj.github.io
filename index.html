@@ -1,326 +1,118 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Manoj Kavikondala | Senior Technical Lead, Automotive OTA Validation</title>
-<meta name="description" content="Manoj Kavikondala is a Senior Technical Lead in Automotive OTA Validation at Honda R&D Japan, with 12+ years in HIL, diagnostics, ADAS and Python test automation.">
-<meta property="og:title" content="Manoj Kavikondala | Automotive OTA Validation Leader">
-<meta property="og:description" content="12+ years validating connected-vehicle, HIL, diagnostics and active-safety systems for global OEMs and Tier-1s.">
-<meta property="og:url" content="https://manojkavikondala.com/">
-<meta property="og:type" content="profile">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manoj Kavikondala | Senior Test Leader, Automotive HIL, OTA and SDV Validation</title><meta name="description" content="Manoj Kavikondala is a Senior Test Leader at KPIT Technologies supporting Honda R&D in Japan, with 13+ years in automotive OTA, HIL, diagnostics and Python test automation.">
 <link rel="canonical" href="https://manojkavikondala.com/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Manoj Kavikondala","jobTitle":"Senior Technical Lead, Automotive OTA Validation","worksFor":{"@type":"Organization","name":"Honda R&D Japan"},"url":"https://manojkavikondala.com/","sameAs":["https://www.linkedin.com/in/kavikondala-manoj","https://github.com/KavikondalaManoj","https://x.com/ManozKavi"]}
-</script>
-<style>
-:root{
-  --bg:#0b0f17;--bg2:#111827;--card:#141c2b;--line:#233047;
-  --text:#e6ebf2;--muted:#9aa6b8;--accent:#38bdf8;--accent2:#22d3a6;
-  --radius:14px;--max:1120px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
-
-/* nav */
-header{position:sticky;top:0;z-index:50;background:rgba(11,15,23,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-weight:800;letter-spacing:-.02em;font-size:1.05rem}
-.logo span{color:var(--accent)}
-.links{display:flex;gap:28px;font-size:.92rem;color:var(--muted)}
-.links a:hover{color:var(--text)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:.93rem;transition:.2s}
-.btn-primary{background:var(--accent);color:#04111c}
-.btn-primary:hover{background:#7dd3fc}
-.btn-ghost{border:1px solid var(--line);color:var(--text)}
-.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
-@media(max-width:820px){.links{display:none}}
-
-/* hero */
-.hero{padding:96px 0 72px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-200px -200px auto auto;width:640px;height:640px;background:radial-gradient(circle,rgba(56,189,248,.16),transparent 65%);pointer-events:none}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.82rem;color:var(--accent2);border:1px solid rgba(34,211,166,.35);background:rgba(34,211,166,.08);padding:6px 14px;border-radius:999px;margin-bottom:28px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--accent2);box-shadow:0 0 0 4px rgba(34,211,166,.2)}
-h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;max-width:900px}
-h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:1.18rem;color:var(--muted);max-width:680px;margin:24px 0 36px}
-.cta{display:flex;gap:14px;flex-wrap:wrap}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.stat b{display:block;font-size:2rem;font-weight:800;letter-spacing:-.03em}
-.stat span{color:var(--muted);font-size:.88rem}
-@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
-
-/* sections */
-section{padding:80px 0;border-top:1px solid var(--line)}
-.sec-head{margin-bottom:40px}
-.sec-label{font-size:.8rem;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
-h2{font-size:clamp(1.7rem,3.5vw,2.4rem);letter-spacing:-.025em;font-weight:800}
-.sub{color:var(--muted);margin-top:10px;max-width:640px}
-
-/* about */
-.about{display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
-.about p{color:#c9d2df;margin-bottom:16px;font-size:1.04rem}
-.facts{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
-.facts div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.94rem}
-.facts div:last-child{border:0}
-.facts dt{color:var(--muted)}
-.facts dd{text-align:right;font-weight:500}
-@media(max-width:820px){.about{grid-template-columns:1fr}}
-
-/* experience timeline */
-.timeline{position:relative;padding-left:28px}
-.timeline::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--line)}
-.job{position:relative;padding:0 0 34px}
-.job::before{content:"";position:absolute;left:-28px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
-.job.current::before{background:var(--accent)}
-.job h3{font-size:1.15rem;font-weight:700}
-.job .org{color:var(--accent);font-weight:600;font-size:.95rem}
-.job .tag{display:inline-block;font-size:.75rem;color:var(--accent2);border:1px solid rgba(34,211,166,.35);padding:2px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
-.job p{color:var(--muted);margin-top:6px;max-width:760px}
-
-/* skills */
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-@media(max-width:900px){.grid3{grid-template-columns:1fr 1fr}}
-@media(max-width:620px){.grid3,.grid2{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:.2s}
-.card:hover{border-color:#34507a;transform:translateY(-2px)}
-.card h3{font-size:1.05rem;margin-bottom:14px;font-weight:700}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-size:.82rem;padding:5px 12px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);color:#cfd8e4}
-
-/* impact */
-.impact b{font-size:2.4rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;display:block}
-.impact p{color:var(--muted)}
-
-/* projects */
-.proj .icon{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:rgba(56,189,248,.12);color:var(--accent);margin-bottom:16px;font-size:1.2rem}
-.proj p{color:var(--muted);font-size:.95rem;margin-bottom:16px}
-
-/* certs */
-.cert{display:flex;align-items:center;gap:14px;padding:18px 22px}
-.cert .tick{flex:none;width:30px;height:30px;border-radius:8px;background:rgba(34,211,166,.12);color:var(--accent2);display:grid;place-items:center;font-weight:800}
-
-/* contact */
-.contact{text-align:center;padding:96px 0}
-.contact h2{font-size:clamp(2rem,4.5vw,3rem)}
-.contact .sub{margin:14px auto 34px}
-.socials{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.85rem}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-</style>
-</head>
-<body>
-
-<header>
-  <nav class="wrap">
-    <a href="#top" class="logo">Manoj<span>.</span>Kavikondala</a>
-    <div class="links">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#certifications">Certifications</a>
-    </div>
-    <a href="#contact" class="btn btn-primary">Contact</a>
-  </nav>
-</header>
+<meta property="og:title" content="Manoj Kavikondala | Senior Test Leader, Automotive HIL, OTA and SDV Validation"><meta property="og:description" content="Manoj Kavikondala is a Senior Test Leader at KPIT Technologies supporting Honda R&D in Japan, with 13+ years in automotive OTA, HIL, diagnostics and Python test automation.">
+<meta property="og:url" content="https://manojkavikondala.com/"><meta property="og:type" content="profile">
+<meta property="og:image" content="https://manojkavikondala.com/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css">
+</head><body>
+<header><nav class="wrap"><a href="/" class="logo">Manoj Kavikondala<span>.</span></a>
+<div class="links"><a href="/#about">About</a><a href="/#experience">Experience</a><a href="/#projects">Projects</a><a href="/#articles">Articles</a><a href="/#education">Education</a><a href="/resume.html">Profile</a></div>
+<a href="/#contact" class="btn btn-primary">Contact</a></nav></header>
 
 <main id="top">
-  <!-- HERO -->
-  <div class="hero">
-    <div class="wrap">
-      <div class="eyebrow"><span class="dot"></span>Senior Technical Lead · Honda R&amp;D Japan</div>
-      <h1>Validating the software that keeps <span class="grad">connected vehicles</span> safe and up to date.</h1>
-      <p class="lead">I'm Manoj Kavikondala, an automotive embedded validation leader with 12+ years across OTA, HIL, diagnostics and active safety, delivering programs for global OEMs and Tier-1 suppliers from Tokyo to Munich.</p>
-      <div class="cta">
-        <a href="/assets/resume/Manoj_Kavikondala_Sr_Technical_Lead.pdf" class="btn btn-primary" target="_blank" rel="noopener">Download résumé ↓</a>
-        <a href="https://www.linkedin.com/in/kavikondala-manoj" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="#contact" class="btn btn-ghost">Get in touch</a>
-      </div>
-      <div class="stats">
-        <div class="stat"><b>12+</b><span>Years in validation</span></div>
-        <div class="stat"><b>7</b><span>Global OEM &amp; Tier-1 programs</span></div>
-        <div class="stat"><b>70%</b><span>Manual validation effort cut</span></div>
-        <div class="stat"><b>1000+</b><span>OTA test cycles reviewed daily</span></div>
-      </div>
-    </div>
-  </div>
+<div class="hero"><div class="wrap">
+<div class="eyebrow">Senior Test Leader, KPIT Technologies, supporting Honda R&amp;D in Japan</div>
+<h1>Validating the software that keeps <span class="grad">connected vehicles</span> safe and up to date.</h1>
+<p class="lead">I am Manoj Kavikondala, an automotive validation leader with 13+ years across over-the-air (OTA) updates, hardware-in-the-loop (HIL) testing, diagnostics and Python test automation, based in Japan.</p>
+<div class="cta"><a href="#projects" class="btn btn-primary">View projects</a><a href="/resume.html" class="btn btn-ghost">Professional profile</a><a href="https://www.linkedin.com/in/kavikondala-manoj" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn</a></div>
+<div class="stats">
+<div class="stat"><b>13+</b><span>Years in automotive validation, since 2013</span></div>
+<div class="stat"><b>1,000+</b><span>OTA test cycles reviewed per day in current program</span></div>
+<div class="stat"><b>70%</b><span>Manual validation work automated with Python frameworks</span></div>
+<div class="stat"><b>4h to 45m</b><span>Report turnaround after reporting pipeline automation</span></div>
+</div></div></div>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="wrap about">
-      <div>
-        <div class="sec-label mono">01 / About</div>
-        <h2>Quality engineering for software-defined vehicles</h2>
-        <br>
-        <p>I lead OTA and SOTA/FOTA validation programs for connected-vehicle platforms at Honda R&amp;D Japan. My work sits where embedded systems, test automation and release engineering meet: making sure every over-the-air update is verified, traceable and safe before it reaches the road.</p>
-        <p>Before Honda, I built HIL environments for braking and chassis control at ZF, coordinated body-control validation at Bosch, led EPS validation at Nexteer, and verified HVAC and lighting ECUs for BMW, Ford, Opel and Bentley programs.</p>
-        <p>I believe in automating the repetitive so engineers can focus on what matters. My Python frameworks have cut manual validation effort by 70% and brought report turnaround from 4 hours down to 45 minutes.</p>
-      </div>
-      <dl class="facts">
-        <div><dt>Role</dt><dd>Senior Technical Lead</dd></div>
-        <div><dt>Company</dt><dd>Honda R&amp;D Japan</dd></div>
-        <div><dt>Focus</dt><dd>Connected Vehicle · OTA</dd></div>
-        <div><dt>Based in</dt><dd>Japan</dd></div>
-        <div><dt>Worked across</dt><dd>Japan · Germany · USA</dd></div>
-        <div><dt>Experience</dt><dd>12+ years</dd></div>
-      </dl>
-    </div>
-  </section>
+<section id="about"><div class="wrap about"><div>
+<div class="sec-label mono">01 / About</div><h2>Quality engineering for software-defined vehicles</h2><br>
+<p>I lead OTA, software over-the-air (SOTA) and firmware over-the-air (FOTA) validation for connected vehicle platforms at KPIT Technologies, supporting Honda R&amp;D in Japan. My work sits where embedded systems, test automation and release engineering meet, making sure every update is verified, traceable and safe before it reaches the road.</p>
+<p>Earlier roles covered HIL and active safety at BlueBinaries for ZF, body electronics at Hinduja Tech for Brose, electric power steering (EPS) at BlueBinaries for Nexteer, heating, ventilation and air conditioning (HVAC) diagnostics at BHTC including on-site work in Germany, and exterior lighting at KPIT for Ford programs.</p>
+<p>I automate repetitive validation work so engineers can focus on judgement. Python frameworks I built have automated about 70% of manual validation work in my current program and cut engineering report turnaround from 4 hours to under 45 minutes.</p>
+</div><dl class="facts card">
+<div><dt>Role</dt><dd>Senior Test Leader</dd></div>
+<div><dt>Employer</dt><dd>KPIT Technologies</dd></div>
+<div><dt>Client</dt><dd>Honda R&amp;D, Japan</dd></div>
+<div><dt>Focus</dt><dd>Connected vehicle, OTA, HIL, diagnostics</dd></div>
+<div><dt>Based in</dt><dd>Japan</dd></div>
+<div><dt>Working language</dt><dd>English</dd></div>
+<div><dt>Experience</dt><dd>13+ years</dd></div>
+</dl></div></section>
 
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-label mono">02 / Experience</div>
-        <h2>Where I've worked</h2>
-        <p class="sub">From body electronics to connected-vehicle platforms, validating safety-relevant systems for some of the world's leading automotive brands.</p>
-      </div>
-      <div class="timeline">
-        <div class="job current">
-          <h3>Senior Technical Lead <span class="tag">Current</span></h3>
-          <div class="org">Honda R&amp;D Japan · Connected Vehicle / OTA</div>
-          <p>Leading OTA and SOTA/FOTA validation, test automation, requirements-driven testing and reporting automation for connected-vehicle release trains.</p>
-        </div>
-        <div class="job">
-          <h3>Technical Lead, HIL &amp; Active Safety</h3>
-          <div class="org">ZF · HIL &amp; Chassis Safety</div>
-          <p>Delivered HIL environments for braking and chassis control using dSPACE Scalexio and ModelDesk.</p>
-        </div>
-        <div class="job">
-          <h3>Test Coordinator</h3>
-          <div class="org">Bosch · Body Control</div>
-          <p>Managed validation of Power Operated Tailgate and Electronic Power Window systems.</p>
-        </div>
-        <div class="job">
-          <h3>Senior Test Manager</h3>
-          <div class="org">Nexteer · EPS / Steering</div>
-          <p>Led Electric Power Steering validation and automated regression testing.</p>
-        </div>
-        <div class="job">
-          <h3>Verification &amp; Diagnostics Engineer</h3>
-          <div class="org">BHTC Germany · HVAC Diagnostics</div>
-          <p>Executed HVAC ECU validation for BMW, Opel and Bentley programs.</p>
-        </div>
-        <div class="job">
-          <h3>Software Verification Engineer</h3>
-          <div class="org">Ford Programs · Exterior Lighting</div>
-          <p>Validated exterior lighting functions and built reusable automation libraries.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<section id="experience"><div class="wrap">
+<div class="sec-head"><div class="sec-label mono">02 / Experience</div><h2>Experience</h2>
+<p class="sub">Employer and client or program are listed separately, in reverse chronological order.</p></div>
+<div class="timeline">
+<div class="job current"><h3>Senior Test Leader <span class="tag">Current</span></h3><div class="org">KPIT Technologies, client Honda R&amp;D</div><div class="dates">Oct 2023 to present, Tokyo, Japan</div><p>Leading OTA and SOTA/FOTA validation, requirements-based testing, test automation and reporting automation for connected vehicle release trains. Built Python automation reviewing 1,000+ OTA test cycles per day.</p></div>
+<div class="job"><h3>Technical Lead, HIL and Active Safety</h3><div class="org">BlueBinaries Engineering, client ZF TCI</div><div class="dates">Nov 2022 to Oct 2023, Hyderabad, India</div><p>Delivered HIL environments for braking and chassis control, including anti-lock braking and stability functions, using dSPACE SCALEXIO and ModelDesk. This is earlier-career HIL work.</p></div>
+<div class="job"><h3>Test Coordinator, Body Electronics</h3><div class="org">Hinduja Tech, client Brose India</div><div class="dates">Jul 2021 to Nov 2022, Pune, India</div><p>Coordinated validation of power-operated tailgate and electronic power window systems, with full requirements traceability.</p></div>
+<div class="job"><h3>Senior Test Manager, EPS Systems</h3><div class="org">BlueBinaries Engineering, client Nexteer Automotive</div><div class="dates">Jun 2020 to Mar 2021, Bengaluru, India</div><p>Led electric power steering validation across 200+ requirements and automated regression testing.</p></div>
+<div class="job"><h3>Senior Software Engineer, Verification and Diagnostics</h3><div class="org">BHTC, HVAC programs including BMW, Opel and Bentley</div><div class="dates">May 2017 to Jun 2020, Pune, India and on-site Germany</div><p>HVAC electronic control unit (ECU) verification and diagnostics, including real vehicle validation in Germany.</p></div>
+<div class="job"><h3>Software Engineer, Lighting Systems</h3><div class="org">KPIT Technologies, Ford programs</div><div class="dates">Apr 2015 to May 2017, Chennai, India</div><p>Validated exterior lighting functions and built reusable automation libraries.</p></div>
+<div class="job"><h3>Test Engineer, HIL and Active Safety</h3><div class="org">Techwagon Solutions</div><div class="dates">Mar 2013 to Apr 2015, Bengaluru, India</div><p>HIL testing for braking and active safety functions at the start of my automotive validation career.</p></div>
+</div></div></section>
 
-  <!-- IMPACT -->
-  <section>
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-label mono">03 / Impact</div>
-        <h2>Results that ship</h2>
-      </div>
-      <div class="grid2">
-        <div class="card impact"><b>70%</b><p>Reduction in manual validation effort through custom Python frameworks.</p></div>
-        <div class="card impact"><b>4h → 45m</b><p>Engineering report turnaround after automating result extraction and reporting.</p></div>
-        <div class="card impact"><b>1000+</b><p>OTA test cycles reviewed daily across connected-vehicle release trains.</p></div>
-        <div class="card impact"><b>7 programs</b><p>Global OEM and Tier-1 programs delivered across Japan, Germany and the US.</p></div>
-      </div>
-    </div>
-  </section>
+<section id="impact"><div class="wrap"><div class="sec-label mono">03 / Impact</div><h2>Measured results</h2>
+<p class="sub">Each figure below states its scope. Client details are generalized and no proprietary data is shown.</p><br>
+<div class="grid2">
+<div class="card impact"><b>70%</b><p>Share of manual validation work automated by Python frameworks in the current connected vehicle program.</p></div>
+<div class="card impact"><b>4h to 45m</b><p>Engineering report turnaround, before and after the Python reporting pipeline described in Projects.</p></div>
+<div class="card impact"><b>1,000+</b><p>OTA test cycles reviewed per day with automation support in the current program.</p></div>
+<div class="card impact"><b>7 roles</b><p>Automotive validation roles across employers and client programs in India, Germany and Japan since 2013.</p></div>
+</div></div></section>
 
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-label mono">04 / Skills</div>
-        <h2>Toolkit</h2>
-      </div>
-      <div class="grid3">
-        <div class="card"><h3>Core expertise</h3><div class="chips">
-          <span class="chip">OTA validation</span><span class="chip">SOTA / FOTA</span><span class="chip">HIL commissioning</span><span class="chip">Diagnostics verification</span><span class="chip">ADAS / Active safety</span><span class="chip">Requirements traceability</span></div></div>
-        <div class="card"><h3>Test tools</h3><div class="chips">
-          <span class="chip">dSPACE Scalexio</span><span class="chip">AutomationDesk</span><span class="chip">ModelDesk</span><span class="chip">CANoe</span><span class="chip">CANape</span></div></div>
-        <div class="card"><h3>Protocols</h3><div class="chips">
-          <span class="chip">CAN / CAPL</span><span class="chip">UDS</span><span class="chip">DTCs</span><span class="chip">Automotive Ethernet</span></div></div>
-        <div class="card"><h3>Automation &amp; dev</h3><div class="chips">
-          <span class="chip">Python</span><span class="chip">CI/CD validation</span><span class="chip">PyQt6</span><span class="chip">Git</span></div></div>
-        <div class="card"><h3>Process &amp; quality</h3><div class="chips">
-          <span class="chip">ASPICE</span><span class="chip">ISTQB practices</span><span class="chip">Lean Six Sigma</span><span class="chip">Scrum</span></div></div>
-        <div class="card"><h3>Emerging</h3><div class="chips">
-          <span class="chip">Generative AI</span><span class="chip">Agentic AI</span><span class="chip">Test reporting automation</span></div></div>
-      </div>
-    </div>
-  </section>
+<section id="skills"><div class="wrap"><div class="sec-label mono">04 / Skills</div><h2>Toolkit</h2><br>
+<div class="grid3">
+<div class="card"><h3>Leadership</h3><div class="chips"><span class="chip">Test strategy</span><span class="chip">Team leadership, 6 to 10</span><span class="chip">Release validation</span><span class="chip">Requirements traceability</span><span class="chip">Defect triage</span></div></div>
+<div class="card"><h3>Validation domains</h3><div class="chips"><span class="chip">OTA, SOTA, FOTA</span><span class="chip">HIL testing</span><span class="chip">Diagnostics, UDS</span><span class="chip">Active safety</span><span class="chip">Body electronics</span><span class="chip">EPS</span></div></div>
+<div class="card"><h3>Automation</h3><div class="chips"><span class="chip">Python</span><span class="chip">PyQt6</span><span class="chip">CI/CD validation</span><span class="chip">Git</span><span class="chip">Report automation</span></div></div>
+<div class="card"><h3>Tools</h3><div class="chips"><span class="chip">CANoe</span><span class="chip">CANape</span><span class="chip">CAPL</span><span class="chip">dSPACE SCALEXIO, earlier roles</span><span class="chip">AutomationDesk</span><span class="chip">ModelDesk</span><span class="chip">IBM DOORS</span><span class="chip">Jira</span></div></div>
+<div class="card"><h3>Protocols</h3><div class="chips"><span class="chip">CAN</span><span class="chip">UDS, ISO 14229</span><span class="chip">Diagnostic trouble codes</span><span class="chip">Automotive Ethernet</span></div></div>
+<div class="card"><h3>Process and quality</h3><div class="chips"><span class="chip">ASPICE</span><span class="chip">ISTQB practices</span><span class="chip">Lean Six Sigma</span><span class="chip">Scrum</span></div></div>
+</div></div></section>
 
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-label mono">05 / Projects</div>
-        <h2>Tools I've built</h2>
-        <p class="sub">Internal and personal tools that save engineering teams time every day.</p>
-      </div>
-      <div class="grid3">
-        <div class="card proj"><div class="icon">⚙</div><h3>ARG: Automated Report Generation</h3><p>Framework for extracting, aggregating and reporting validation results at scale.</p><div class="chips"><span class="chip">Python</span><span class="chip">Reporting</span></div></div>
-        <div class="card proj"><div class="icon">▤</div><h3>Report Generating Tool</h3><p>Automates engineering report generation to cut manual analysis time.</p><div class="chips"><span class="chip">Python</span><span class="chip">Automation</span></div></div>
-        <div class="card proj"><div class="icon">⏱</div><h3>BLF Time Extractor</h3><p>Extracts and analyzes timestamps from Vector BLF bus log files.</p><div class="chips"><span class="chip">Python</span><span class="chip">CAN logs</span></div></div>
-        <div class="card proj"><div class="icon">◫</div><h3>DriveWidget</h3><p>PyQt6 desktop app for monitoring local and network drives with real-time storage visibility.</p><div class="chips"><span class="chip">PyQt6</span><span class="chip">Desktop</span></div></div>
-        <div class="card proj"><div class="icon">▦</div><h3>PDF Tools</h3><p>PDF automation utilities for engineering documentation workflows.</p><div class="chips"><span class="chip">Python</span><span class="chip">Docs</span></div></div>
-        <div class="card proj"><div class="icon">➤</div><h3>Quick Launcher Panel</h3><p>A single panel for launching common engineering applications in one click.</p><div class="chips"><span class="chip">Productivity</span><span class="chip">Desktop</span></div></div>
-      </div>
-      <div style="margin-top:28px"><a href="https://github.com/KavikondalaManoj" class="btn btn-ghost" target="_blank" rel="noopener">More on GitHub ↗</a></div>
-    </div>
-  </section>
+<section id="projects"><div class="wrap"><div class="sec-label mono">05 / Projects</div><h2>Selected projects and case studies</h2>
+<p class="sub">Confidentiality-safe case studies. Client details are generalized, diagrams are redrawn, and no proprietary data, logs or screenshots are shown.</p><br>
+<div class="grid3">
+<div class="card"><h3>Python reporting pipeline, 4 hours to 45 minutes</h3><p>Five-stage pipeline turning bus logs and test results into engineering reports, cutting turnaround from 4 hours to under 45 minutes.</p><div class="chips"><span class="chip">Python</span><span class="chip">BLF logs</span><span class="chip">Reporting</span></div><p><a href="/projects/python-reporting-pipeline.html">Read case study</a></p></div>
+<div class="card"><h3>OTA rollback validation</h3><p>Why rollback is a first-class test path, and how automation reviews 1,000+ OTA cycles per day for version and dependency mismatches.</p><div class="chips"><span class="chip">OTA</span><span class="chip">SOTA/FOTA</span><span class="chip">Automation</span></div><p><a href="/projects/ota-rollback-validation.html">Read case study</a></p></div>
+<div class="card"><h3>HIL commissioning lessons</h3><p>Five commissioning mistakes from earlier-career dSPACE SCALEXIO bench work, and the checklist that prevents them.</p><div class="chips"><span class="chip">HIL</span><span class="chip">dSPACE SCALEXIO</span><span class="chip">Active safety</span></div><p><a href="/projects/hil-commissioning.html">Read case study</a></p></div>
+</div>
+<p style="margin-top:24px"><a class="btn btn-ghost" href="https://github.com/KavikondalaManoj" target="_blank" rel="noopener">GitHub profile</a></p>
+</div></section>
 
-  <!-- CERTIFICATIONS -->
-  <section id="certifications">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-label mono">06 / Certifications</div>
-        <h2>Credentials</h2>
-      </div>
-      <div class="grid3">
-        <div class="card cert"><span class="tick">✓</span>ISTQB Certified Tester (CTFL)</div>
-        <div class="card cert"><span class="tick">✓</span>Scrum Master Certified</div>
-        <div class="card cert"><span class="tick">✓</span>Lean Six Sigma Foundations</div>
-        <div class="card cert"><span class="tick">✓</span>Automotive OTA</div>
-        <div class="card cert"><span class="tick">✓</span>Generative AI Practitioner</div>
-        <div class="card cert"><span class="tick">✓</span>Agentic AI Practitioner</div>
-      </div>
-    </div>
-  </section>
+<section id="articles"><div class="wrap"><div class="sec-label mono">06 / Articles</div><h2>Articles</h2><br>
+<div class="grid2">
+<div class="card"><h3>UDS diagnostics and diagnostic trouble codes</h3><p>Practical notes on DTC structure, status bits, snapshot data and the UDS services validation engineers use most.</p><p><a href="/articles/uds-diagnostics.html">Read article</a></p></div>
+<div class="card"><h3>ASPICE traceability in practice</h3><p>How traceability pays off in impact analysis, audit readiness, regression scoping and defect linkage.</p><p><a href="/articles/aspice-traceability.html">Read article</a></p></div>
+</div></div></section>
 
-  <!-- CONTACT -->
-  <section id="contact" class="contact">
-    <div class="wrap">
-      <div class="sec-label mono">07 / Contact</div>
-      <h2>Let's talk validation.</h2>
-      <p class="sub">Open to conversations about OTA, HIL, test automation and software-defined vehicle quality.</p>
-      <a href="mailto:manoj@manojkavikondala.com" class="btn btn-primary">manoj@manojkavikondala.com</a>
-      <div class="socials">
-        <a href="https://www.linkedin.com/in/kavikondala-manoj" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/KavikondalaManoj" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://x.com/ManozKavi" class="btn btn-ghost" target="_blank" rel="noopener">X</a>
-        <a href="https://www.instagram.com/kavikondala_manoz" class="btn btn-ghost" target="_blank" rel="noopener">Instagram</a>
-      </div>
-    </div>
-  </section>
+<section id="education"><div class="wrap"><div class="sec-label mono">07 / Education and languages</div><h2>Education and languages</h2><br>
+<div class="grid2">
+<div class="card"><h3>Education</h3><p><strong>MBA, in progress.</strong> MUJ Online, Manipal University Jaipur, Project Management and Analytics and Data Science, May 2026 to May 2028.</p><p><strong>B.E. Electronics and Communications.</strong> JNTUH College of Engineering Hyderabad, completed 2012, Grade A.</p></div>
+<div class="card"><h3>Languages</h3><p>English, full professional and working language. Telugu, native. Hindi and Tamil, working. Japanese, beginner, classes in progress, not certified.</p></div>
+</div></div></section>
+
+<section id="certifications"><div class="wrap"><div class="sec-label mono">08 / Certifications</div><h2>Certifications and courses</h2>
+<p class="sub">Listed with provider where known. Course completions are labelled as courses.</p><br>
+<div class="grid3">
+<div class="card cert"><span class="tick">✓</span><span>ISTQB Certified Tester Foundation Level (CTFL), ISTQB</span></div>
+<div class="card cert"><span class="tick">✓</span><span>Scrum Master Certified</span></div>
+<div class="card cert"><span class="tick">✓</span><span>Lean Six Sigma Foundations</span></div>
+<div class="card cert"><span class="tick">✓</span><span>Automotive Over-the-Air Update, course, Udemy</span></div>
+<div class="card cert"><span class="tick">✓</span><span>Generative AI and Agentic AI Practitioner, KPIT Academy</span></div>
+<div class="card cert"><span class="tick">✓</span><span>Generative AI for Data Analytics, course, Udemy</span></div>
+</div></div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+<div class="sec-label mono">09 / Contact</div><h2>Professional enquiries</h2>
+<p class="sub">For professional enquiries about automotive validation, HIL and OTA testing, or test automation, please connect on LinkedIn.</p>
+<a href="https://www.linkedin.com/in/kavikondala-manoj" class="btn btn-primary" target="_blank" rel="noopener">Connect on LinkedIn</a>
+<div class="socials"><a href="https://github.com/KavikondalaManoj" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a></div>
+</div></section>
 </main>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Manoj Kavikondala","jobTitle":"Senior Test Leader","worksFor":{"@type":"Organization","name":"KPIT Technologies"},"url":"https://manojkavikondala.com/","sameAs":["https://www.linkedin.com/in/kavikondala-manoj","https://github.com/KavikondalaManoj"]}</script>
 
-<footer>
-  <div class="wrap">
-    <span>© <span id="yr">2026</span> Manoj Kavikondala</span>
-    <span>manojkavikondala.com</span>
-  </div>
-</footer>
-<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
-</body>
-</html>
+<footer><div class="wrap"><span>© 2026 Manoj Kavikondala. Last updated 17 December 2026.</span><span><a href="https://www.linkedin.com/in/kavikondala-manoj">LinkedIn</a> · <a href="https://github.com/KavikondalaManoj">GitHub</a></span></div></footer>
+</body></html>

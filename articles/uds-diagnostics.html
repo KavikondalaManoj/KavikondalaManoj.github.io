@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UDS diagnostics and diagnostic trouble codes | Manoj Kavikondala</title><meta name="description" content="Practical UDS diagnostics notes for validation engineers, DTC structure, status bits, snapshot data and key services.">
+<link rel="canonical" href="https://manojkavikondala.com/articles/uds-diagnostics.html">
+<meta property="og:title" content="UDS diagnostics and diagnostic trouble codes | Manoj Kavikondala"><meta property="og:description" content="Practical UDS diagnostics notes for validation engineers, DTC structure, status bits, snapshot data and key services.">
+<meta property="og:url" content="https://manojkavikondala.com/articles/uds-diagnostics.html"><meta property="og:type" content="article">
+<meta property="og:image" content="https://manojkavikondala.com/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css">
+</head><body>
+<header><nav class="wrap"><a href="/" class="logo">Manoj Kavikondala<span>.</span></a>
+<div class="links"><a href="/#about">About</a><a href="/#experience">Experience</a><a href="/#projects">Projects</a><a href="/#articles">Articles</a><a href="/#education">Education</a><a href="/resume.html">Profile</a></div>
+<a href="/#contact" class="btn btn-primary">Contact</a></nav></header>
+<main><article><h1>UDS diagnostics and diagnostic trouble codes</h1><p class="meta">Article · Diagnostics · Updated 17 December 2026</p>
+<p>Unified Diagnostic Services (UDS, ISO 14229) is the language validation engineers use to ask an ECU what went wrong. The diagnostic trouble code (DTC) is the headline, but the useful evidence is around it.</p>
+<h2>What to check</h2><ul><li>DTC structure and status bits, including confirmed, pending and test failed states.</li><li>Snapshot and freeze-frame data captured when the fault set.</li><li>Aging and healing behaviour across drive cycles.</li><li>Clearing behaviour and what must re-run before the DTC can set again.</li></ul>
+<h2>Services used most</h2><p>Read DTC information (0x19), clear diagnostic information (0x14), read data by identifier (0x22), write data by identifier (0x2E), routine control (0x31), security access (0x27), and download services (0x34 to 0x37) in flashing contexts.</p>
+<h2>Validation habit</h2><p>Never accept a DTC alone as a verdict. Pair it with snapshot data, bus traces and the exact software and calibration versions under test.</p><div class="note">Client details are generalized. No proprietary data, logs or screenshots are shown. <a href="/#projects">Back to projects</a> · <a href="https://www.linkedin.com/in/kavikondala-manoj">LinkedIn</a></div></article></main>
+<footer><div class="wrap"><span>© 2026 Manoj Kavikondala. Last updated 17 December 2026.</span><span><a href="https://www.linkedin.com/in/kavikondala-manoj">LinkedIn</a> · <a href="https://github.com/KavikondalaManoj">GitHub</a></span></div></footer>
+</body></html>

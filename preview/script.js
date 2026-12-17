@@ -10,13 +10,13 @@ roles:[
 {v:"v7.0",year:2023,dates:"Oct 2023 to present, Tokyo, Japan",org:"KPIT Technologies, client Honda R&D, Japan",role:"Senior Test Leader, Connected Vehicle / OTA, current",domain:"ota",bullets:["Leads OTA and SOTA/FOTA validation programs","1,000+ OTA test cycles reviewed per day","Report turnaround cut from 4 hours to 45 minutes"],tools:["Python automation","CI/CD validation","Automotive Ethernet","UDS"]}
 ],
 domains:[
-{id:"ota",n:1,x:58,y:18,name:"Connected Vehicle / OTA",plain:"Telematics and antenna receive software updates over the air.",detail:"KPIT Technologies, client Honda R&D, Japan. Senior Test Leader, current."},
-{id:"brakes",n:2,x:24,y:80,name:"Brakes and Chassis / Active Safety",plain:"Braking and chassis systems keep the car stable and safe.",detail:"ZF TCI client program and earlier Techwagon HIL work."},
-{id:"body",n:3,x:72,y:48,name:"Body Control",plain:"Windows, doors and powered tailgate.",detail:"Hinduja Tech, client Brose India. Power-operated tailgate and electronic power window."},
-{id:"steering",n:4,x:34,y:64,name:"Steering / EPS",plain:"Electric power steering assists the driver and must fail safely.",detail:"BlueBinaries, client Nexteer. EPS validation and automated regression."},
-{id:"hvac",n:5,x:44,y:42,name:"HVAC / Climate",plain:"Climate module controls heating, cooling and airflow.",detail:"BHTC, HVAC programs including BMW, Opel and Bentley."},
-{id:"lighting",n:6,x:10,y:58,name:"Exterior Lighting",plain:"Headlamps and tail lamps in every mode.",detail:"KPIT Technologies, Ford programs. Exterior lighting validation."},
-{id:"gateway",n:7,x:52,y:66,name:"Central Gateway / Diagnostics",plain:"Gateway hub, UDS diagnostics, CAN and Automotive Ethernet.",detail:"Cross-cutting expertise across all roles since 2013."}
+{id:"ota",n:1,x:58,y:30,name:"Connected Vehicle / OTA",plain:"Telematics and antenna receive software updates over the air.",detail:"KPIT Technologies, client Honda R&D, Japan. Senior Test Leader, current."},
+{id:"brakes",n:2,x:27,y:72,name:"Brakes and Chassis / Active Safety",plain:"Braking and chassis systems keep the car stable and safe.",detail:"ZF TCI client program and earlier Techwagon HIL work."},
+{id:"body",n:3,x:68,y:56,name:"Body Control",plain:"Windows, doors and powered tailgate.",detail:"Hinduja Tech, client Brose India. Power-operated tailgate and electronic power window."},
+{id:"steering",n:4,x:36,y:62,name:"Steering / EPS",plain:"Electric power steering assists the driver and must fail safely.",detail:"BlueBinaries, client Nexteer. EPS validation and automated regression."},
+{id:"hvac",n:5,x:45,y:43,name:"HVAC / Climate",plain:"Climate module controls heating, cooling and airflow.",detail:"BHTC, HVAC programs including BMW, Opel and Bentley."},
+{id:"lighting",n:6,x:9,y:66,name:"Exterior Lighting",plain:"Headlamps and tail lamps in every mode.",detail:"KPIT Technologies, Ford programs. Exterior lighting validation."},
+{id:"gateway",n:7,x:55,y:61,name:"Central Gateway / Diagnostics",plain:"Gateway hub, UDS diagnostics, CAN and Automotive Ethernet.",detail:"Cross-cutting expertise across all roles since 2013."}
 ],
 skills:{"Core":["OTA validation","SOTA / FOTA","HIL commissioning","Diagnostics verification","Active safety","Requirements traceability"],"Test tools":["dSPACE SCALEXIO, earlier roles","AutomationDesk","ModelDesk","CANoe","CANape"],"Protocols":["CAN / CAPL","UDS, ISO 14229","Diagnostic trouble codes","Automotive Ethernet"],"Automation":["Python","CI/CD validation","PyQt6","Git","Report automation"],"Process":["ASPICE","ISTQB practices","Lean Six Sigma","Scrum"],"Emerging":["Generative AI","Agentic AI"]},
 projects:[
@@ -76,7 +76,8 @@ addEventListener("scroll",()=>{const h=document.documentElement;$("#progress").s
 renderRole(0);
 /* Fallback SVG, properly proportioned generic car */
 function fallback(){
- $("#skeleton").hidden=true;$("#car3d").hidden=true;const f=$("#fallback");f.hidden=false;
+ const sk=$("#skeleton"); if(sk)sk.remove(); $("#car3d").hidden=true;
+ document.querySelectorAll(".hotspot").forEach((b,i)=>{const d=DATA.domains[i];b.hidden=false;b.style.left=d.x+"%";b.style.top=d.y+"%";});const f=$("#fallback");f.hidden=false;$("#car-stage").classList.add("fallback-mode");
  f.innerHTML=`<svg viewBox="0 0 900 360" role="img" aria-label="Generic car outline with vehicle domains"><path d="M70 250 C90 190 170 175 260 165 C320 95 430 70 540 82 C650 94 720 150 800 180 C845 195 855 225 845 250 L760 255 A62 62 0 0 0 640 255 L300 255 A62 62 0 0 0 180 255 Z" fill="#38bdf822" stroke="#38BDF8" stroke-width="3"/><circle cx="240" cy="258" r="52" fill="none" stroke="#E6EBF2" stroke-width="8"/><circle cx="700" cy="258" r="52" fill="none" stroke="#E6EBF2" stroke-width="8"/><path d="M300 165 L380 100 L520 100 L610 165" fill="none" stroke="#38BDF8" stroke-width="3"/><circle cx="470" cy="205" r="16" fill="#22D3A6"/><path d="M470 205 L90 205 M470 205 L240 258 M470 205 L700 258 M470 205 L560 90" stroke="#22D3A6" stroke-dasharray="6 6"/></svg>`;
 }
 if(mobile||reduced||!window.WebGLRenderingContext){fallback();}
@@ -84,16 +85,18 @@ if(mobile||reduced||!window.WebGLRenderingContext){fallback();}
 if(window.gsap&&window.ScrollTrigger&&!mobile&&!reduced){
  gsap.registerPlugin(ScrollTrigger);
  gsap.to(".opening-text",{scale:.92,opacity:.35,scrollTrigger:{trigger:".opening",start:"top top",end:"bottom top",scrub:true}});
- ScrollTrigger.create({trigger:".drive-wrap",start:"top top",end:"bottom bottom",pin:".drive-pin",scrub:true,
+ ScrollTrigger.create({trigger:".drive-wrap",start:"top top",end:"bottom bottom",scrub:true,
   onUpdate:self=>{const i=Math.min(6,Math.floor(self.progress*7));if(i!==current)renderRole(i);}});
  gsap.to(".hero-car",{xPercent:18,yPercent:55,opacity:.9,scrollTrigger:{trigger:".opening",start:"top top",end:"bottom top",scrub:true}});
-  const imp=gsap.timeline({scrollTrigger:{trigger:".impact",start:"top top",end:"+=3200",pin:true,scrub:true}});
-  imp.fromTo(".num-scene:nth-child(1) .from",{scale:1.25,opacity:1},{scale:.55,opacity:.35})
-     .fromTo(".num-scene:nth-child(1) .to",{scale:.7,opacity:.4},{scale:1.1,opacity:1},"<")
-     .from(".num-scene:nth-child(2) .bar i",{scaleX:0,transformOrigin:"left"})
-     .from(".packet-stream span",{x:0,opacity:0,stagger:.15},{x:520,opacity:1,stagger:.15})
-     .from(".regions div",{opacity:.25,y:30,stagger:.3});
-  gsap.to("#tool-strip",{x:()=>-( $("#tool-strip").scrollWidth-innerWidth+80),scrollTrigger:{trigger:".tools",start:"top top",end:"+=1200",pin:true,scrub:true}});
+  const st=(trigger)=>({trigger,start:"top 82%",end:"center center",scrub:true});
+  gsap.timeline({scrollTrigger:st(".num-scene:nth-child(1)")})
+     .fromTo(".num-scene:nth-child(1) .from",{scale:1.18,opacity:1},{scale:.62,opacity:.4})
+     .fromTo(".num-scene:nth-child(1) .to",{scale:.75,opacity:.45},{scale:1.05,opacity:1},"<");
+  gsap.from(".num-scene:nth-child(2) .bar i",{scaleX:0,transformOrigin:"left",scrollTrigger:st(".num-scene:nth-child(2)")});
+  gsap.fromTo(".packet-stream span",{x:0,opacity:0},{x:()=>Math.min(520,innerWidth*.55),opacity:1,stagger:.12,scrollTrigger:st(".num-scene:nth-child(3)")});
+  gsap.from(".regions div",{opacity:.3,y:24,stagger:.25,scrollTrigger:st(".num-scene:nth-child(4)")});
+  gsap.to("#tool-strip",{x:()=>-Math.max(0,$("#tool-strip").scrollWidth-Math.min(innerWidth,1280)+40),ease:"none",
+   scrollTrigger:{trigger:".tools",start:"top top",end:"bottom bottom",scrub:true,invalidateOnRefresh:true}});
  ScrollTrigger.create({trigger:".statement",start:"top 75%",end:"bottom 45%",scrub:true,onUpdate:s=>{const spans=document.querySelectorAll("#statement span");spans.forEach((sp,i)=>sp.classList.toggle("on",i/spans.length<s.progress));}});
 }else{
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll("#statement span").forEach(s=>s.classList.add("on"));}));io.observe($(".statement"));
@@ -103,14 +106,15 @@ if(window.gsap&&window.ScrollTrigger&&!mobile&&!reduced){
    Licence: Creative Commons Zero CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
    Mirror pinned commit verified with License.txt in repo. Model 172 KB, under 1.5 MB.
    Loaded with three.js r160 ES modules, GLTFLoader and DRACOLoader. */
-import * as THREE from "three";
-import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
-import {DRACOLoader} from "three/addons/loaders/DRACOLoader.js";
+let THREE,GLTFLoader,DRACOLoader;
 const MODEL_URL="https://cdn.jsdelivr.net/gh/Arslan12216775/kenney_car-kit@153591d606970058a4d0e44aeadf435c2d3f89ed/Models/GLB%20format/sedan.glb";
 function load3D(){ if(mobile||reduced) return; init3D(); }
 if("requestIdleCallback" in window) requestIdleCallback(load3D,{timeout:2500}); else setTimeout(load3D,800);
 async function init3D(){
+ const loadTimer=setTimeout(()=>{if($("#skeleton"))fallback();},12000);
  try{
+  [THREE,{GLTFLoader},{DRACOLoader}]=await Promise.all([
+   import("three"),import("three/addons/loaders/GLTFLoader.js"),import("three/addons/loaders/DRACOLoader.js")]);
   const canvas=$("#car3d"), stage=$("#car-stage");
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -130,30 +134,33 @@ async function init3D(){
   // Normalize: length along X about 4.8, ground y=0, centered.
   const box0=new THREE.Box3().setFromObject(model), size=box0.getSize(new THREE.Vector3()), ctr=box0.getCenter(new THREE.Vector3());
   model.position.sub(ctr); const wrap=new THREE.Group(); wrap.add(model);
-  const len=Math.max(size.x,size.z), sc=4.8/len; wrap.scale.setScalar(sc);
+  const len=Math.max(size.x,size.z), sc=4.8/len;
+  // Kenney sedan is toy-proportioned (height/length about 0.51). Squash Y so
+  // roof, wheels and components sit at sedan proportions inside the arches.
+  wrap.scale.set(sc,sc*.62,sc);
   if(size.z>size.x) wrap.rotation.y=Math.PI/2;
-  wrap.position.y=(size.y*sc)/2; car.add(wrap);
+  wrap.position.y=(size.y*sc*.62)/2; car.add(wrap);
   model.traverse(o=>{ if(o.isMesh){ const n=(o.name||"").toLowerCase();
     o.material=(n.includes("wheel")||n.includes("tire")||n.includes("tyre"))?new THREE.MeshStandardMaterial({color:0x111827,roughness:.8}):fresnel; }});
   const mat=c=>new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.3,transparent:true,opacity:.95});
   const comps={};
   function part(id,geo,color,x,y,z){const m=new THREE.Mesh(geo,mat(color));m.position.set(x,y,z);m.userData.id=id;car.add(m);comps[id]=m;return m;}
-  part("ota",new THREE.BoxGeometry(.55,.16,.5),0x38bdf8,-.2,1.42,0);
-  const ant=part("antenna",new THREE.CylinderGeometry(.015,.015,.5),0x38bdf8,-.45,1.72,0);
-  part("gateway",new THREE.BoxGeometry(.55,.32,.55),0x22d3a6,0,.58,0);
-  part("hvac",new THREE.BoxGeometry(.65,.4,1.05),0x60a5fa,1.05,.88,0);
-  const steer=part("steering",new THREE.TorusGeometry(.24,.045,10,28),0xf59e0b,1.28,.92,.42); steer.rotation.y=.5;
-  part("eps",new THREE.CylinderGeometry(.13,.13,.42,16),0xf59e0b,1.55,.48,.55);
-  part("body",new THREE.BoxGeometry(.85,.48,.1),0xa78bfa,-.35,.72,.88);
-  part("tailgate",new THREE.BoxGeometry(.12,.5,1.25),0xa78bfa,-2.28,.82,0);
-  part("lighting",new THREE.BoxGeometry(.14,.2,1.35),0xfde68a,2.34,.66,0);
-  part("tail",new THREE.BoxGeometry(.12,.18,1.3),0xef4444,-2.36,.72,0);
-  comps.brakes=new THREE.Group(); comps.brakes.position.set(1.55,.42,.82); car.add(comps.brakes);
-  [[1.55,.82],[1.55,-.82],[-1.55,.82],[-1.55,-.82]].forEach(pt=>{
+  part("ota",new THREE.BoxGeometry(.55,.14,.5),0x38bdf8,-.25,1.40,0);
+  const ant=part("antenna",new THREE.CylinderGeometry(.015,.015,.42),0x38bdf8,-.55,1.62,0);
+  part("gateway",new THREE.BoxGeometry(.5,.3,.5),0x22d3a6,-.05,.52,0);
+  part("hvac",new THREE.BoxGeometry(.55,.36,.95),0x60a5fa,.72,.82,-.18);
+  const steer=part("steering",new THREE.TorusGeometry(.21,.04,10,28),0xf59e0b,1.02,.86,.42); steer.rotation.y=.5;
+  part("eps",new THREE.CylinderGeometry(.12,.12,.4,16),0xf59e0b,1.24,.38,.62);
+  part("body",new THREE.BoxGeometry(.8,.44,.1),0xa78bfa,-.38,.68,.84);
+  part("tailgate",new THREE.BoxGeometry(.12,.46,1.2),0xa78bfa,-2.30,.74,0);
+  part("lighting",new THREE.BoxGeometry(.14,.18,1.25),0xfde68a,2.32,.60,0);
+  part("tail",new THREE.BoxGeometry(.12,.16,1.2),0xef4444,-2.34,.66,0);
+  comps.brakes=new THREE.Group(); comps.brakes.position.set(1.24,.36,.80); car.add(comps.brakes);
+  [[1.24,.80],[1.24,-.80],[-1.24,.80],[-1.24,-.80]].forEach(pt=>{
     const disc=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.05,24),mat(0xef4444));
-    disc.rotation.x=Math.PI/2; disc.position.set(pt[0]-1.55,0,pt[1]-.82); comps.brakes.add(disc);
+    disc.rotation.x=Math.PI/2; disc.position.set(pt[0]-1.24,0,pt[1]-.80); comps.brakes.add(disc);
     const cal=new THREE.Mesh(new THREE.BoxGeometry(.14,.2,.1),mat(0xf59e0b));
-    cal.position.set(pt[0]-1.38,.08,pt[1]-.82); comps.brakes.add(cal);});
+    cal.position.set(pt[0]-1.08,.07,pt[1]-.80); comps.brakes.add(cal);});
   // Wiring lines plus travelling pulses from gateway
   const pulses=[], targets=["ota","hvac","steering","body","lighting","brakes","tailgate"];
   targets.forEach((id,i)=>{const to=comps[id].position;
@@ -166,9 +173,9 @@ async function init3D(){
   function frame(){const r=stage.getBoundingClientRect(); renderer.setSize(r.width,r.height,false);
     camera.aspect=r.width/Math.max(1,r.height); camera.updateProjectionMatrix();
     const vf=camera.fov*Math.PI/180, hf=2*Math.atan(Math.tan(vf/2)*camera.aspect);
-    const dist=3.05/Math.sin(Math.min(vf,hf)/2); // radius incl padding
-    camera.position.copy(camDir).multiplyScalar(dist).add(new THREE.Vector3(0,.65,0));
-    camera.lookAt(0,.65,0);}
+    const dist=2.85/Math.sin(Math.min(vf,hf)/2); // car radius plus padding, whole car in frame
+    camera.position.copy(camDir).multiplyScalar(dist).add(new THREE.Vector3(0,.72,0));
+    camera.lookAt(0,.72,0);}
   frame(); addEventListener("resize",frame);
   canvas.addEventListener("pointerdown",e=>{drag=true;px=e.clientX;});
   addEventListener("pointerup",()=>drag=false);
@@ -177,21 +184,27 @@ async function init3D(){
   const markers={}; document.querySelectorAll(".hotspot").forEach(b=>markers[b.dataset.domain]=b);
   const v=new THREE.Vector3(), camV=new THREE.Vector3();
   function projectMarkers(){
-    const r=stage.getBoundingClientRect();
+    const r=stage.getBoundingClientRect(), pts=[];
     Object.entries(anchor).forEach(([id,obj])=>{
       obj.getWorldPosition(v); const world=v.clone(); v.project(camera);
-      const facing=world.clone().sub(new THREE.Vector3(0,.65,0)).normalize()
-        .dot(camera.position.clone().sub(world).normalize());
       const b=markers[id]; if(!b)return;
-      const hide=v.z>1||v.z<-1||(Math.abs(world.z)>.35&&facing<-.15);
+      const hide=v.z>1||v.z<-1||v.x<-1.05||v.x>1.05||v.y<-1.05||v.y>1.05;
       b.hidden=hide;
-      if(!hide){b.style.left=((v.x*.5+.5)*r.width)+"px"; b.style.top=((-v.y*.5+.5)*r.height)+"px";}
-    });}
+      if(!hide)pts.push({b,x:(v.x*.5+.5)*r.width,y:(-v.y*.5+.5)*r.height});
+    });
+    // Nudge apart on screen so 44px markers never overlap, staying near anchors.
+    for(let pass=0;pass<24;pass++)for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+      const a=pts[i],c=pts[j];let dx=c.x-a.x,dy=c.y-a.y,d=Math.hypot(dx,dy);
+      if(d<62){if(d<.01){dx=1;dy=.4;d=Math.hypot(dx,dy);}const push=(62-d)/2,ux=dx/d,uy=dy/d;
+        a.x-=ux*push;a.y-=uy*push;c.x+=ux*push;c.y+=uy*push;}}
+    pts.forEach(p=>{p.x=Math.max(24,Math.min(r.width-24,p.x));p.y=Math.max(24,Math.min(r.height-24,p.y));
+      p.b.style.left=p.x+"px";p.b.style.top=p.y+"px";});}
   const dirs={ota:[.8,.7,1.2],brakes:[1.1,.35,1.2],body:[-.4,.5,1.5],steering:[1.2,.55,.9],hvac:[1.1,.75,.9],lighting:[1.5,.4,.8],gateway:[1,.65,1.3]};
   carApi={glow(id){Object.entries(comps).forEach(([k,c])=>c.traverse(o=>{if(o.material&&o.material.emissiveIntensity!==undefined)o.material.emissiveIntensity=(k===id||(id==="body"&&k==="tailgate")||(id==="lighting"&&k==="tail"))?1.6:.28;}));},
    focus(id){const d=dirs[id]||dirs.gateway; camDir=new THREE.Vector3(d[0],d[1],d[2]).normalize(); frame(); this.glow(id);},
    orbit(vv){orbit=vv;}};
-  const sk=$("#skeleton"); sk.classList.add("done"); setTimeout(()=>sk.remove(),700);
+  clearTimeout(loadTimer);
+  const sk=$("#skeleton"); if(sk){sk.classList.add("done"); setTimeout(()=>sk.remove(),650);}
   carApi.focus(DATA.roles[current].domain);
   let visible=true; new IntersectionObserver(es=>visible=es[0].isIntersecting).observe(canvas);
   (function tick(t){requestAnimationFrame(tick); if(!visible)return;
@@ -199,5 +212,5 @@ async function init3D(){
     comps.gateway.scale.setScalar(1+Math.sin(t*.004)*.06);
     pulses.forEach(p=>{const k=(t*.00035+p.off)%1; p.pulse.position.lerpVectors(comps.gateway.position,p.to,k);});
     renderer.render(scene,camera); projectMarkers();})(0);
- }catch(e){ fallback(); }
+ }catch(e){ clearTimeout(loadTimer); fallback(); }
 }

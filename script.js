@@ -27,10 +27,10 @@ const DATA = {
      work:["Led electric power steering validation","Automated regression testing"],
      tools:["Automated regression","Requirements-based testing"], impact:"EPS validation led across 200+ requirements.",
      systems:["Electric power steering","Steering regression suites"]},
-    {id:"hvac", n:5, x:39, y:42, name:"HVAC / Climate", plain:"The climate module controls heating, cooling and airflow for cabin comfort.",
+    {id:"hvac", n:5, x:37, y:52, name:"HVAC / Climate", plain:"The climate module controls heating, cooling and airflow for cabin comfort.",
      org:"BHTC, Pune and on-site Germany, HVAC programs including BMW, Opel and Bentley. Role: Senior Software Engineer, Verification and Diagnostics, May 2017 to Jun 2020.",
      work:["HVAC ECU verification and diagnostics","Real vehicle validation in Germany"],
-     tools:["UDS","Diagnostic trouble codes","CANoe","CAN / CAPL"], impact:"Diagnostics depth built across three premium brand programs, text only, no logos.",
+     tools:["UDS","Diagnostic trouble codes","CANoe","CAN / CAPL"], impact:"Diagnostics depth built across three premium brand programs.",
      systems:["HVAC ECU","Climate diagnostics"]},
     {id:"lighting", n:6, x:13, y:58, name:"Exterior Lighting", plain:"Headlamps and tail lamps must light correctly in every mode, in all weather, for safety and legal compliance. Watch them light up.",
      org:"KPIT Technologies, Ford programs, Chennai. Role: Software Engineer, Lighting Systems, Apr 2015 to May 2017.",
@@ -101,17 +101,7 @@ const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'
   setTimeout(done, 3200);
 })();
 
-/* Gauges */
-$("#gauges").innerHTML = DATA.gauges.map((g,i) => `
-  <div class="gauge" role="img" aria-label="${g.value}${g.suffix}, ${esc(g.label)}">
-    <svg viewBox="0 0 128 128" aria-hidden="true">
-      <circle class="track" cx="64" cy="64" r="52"/>
-      <circle class="arc" cx="64" cy="64" r="52" stroke-dasharray="327" stroke-dashoffset="327" data-pct="${g.pct}"/>
-      <line class="needle" x1="64" y1="64" x2="64" y2="26" data-angle="${-120 + g.pct * 2.4}"/>
-      <circle cx="64" cy="64" r="6" fill="var(--text)"/>
-    </svg>
-    <b><span class="count" data-value="${g.value}">0</span>${g.suffix}</b><span>${esc(g.label)}</span>
-  </div>`).join("");
+/* Gauges: real values are in the HTML for crawlers and no-JS. JS only animates the display. */
 
 function animateCounts(scope){
   scope.querySelectorAll(".count").forEach(el => {
@@ -135,7 +125,7 @@ gaugeObs.observe($("#gauges"));
 /* Vehicle map */
 const stage = $("#car-stage");
 $("#hotspots").innerHTML = DATA.domains.map(d =>
-  `<button type="button" class="hotspot" data-domain="${d.id}" style="left:${d.x}%;top:${d.y}%" aria-label="Hotspot ${d.n}, ${esc(d.name)}">${d.n}</button>`).join("");
+  `<button type="button" class="hotspot" data-domain="${d.id}" style="left:${d.x}%;top:${d.y}%" aria-label="Hotspot ${d.n}, ${esc(d.name)}" title="${esc(d.name)}">${d.n}<span class="hotspot-label">${esc(d.name)}</span></button>`).join("");
 $("#hotspot-buttons").innerHTML = DATA.domains.map(d =>
   `<button type="button" data-domain="${d.id}">${d.n}. ${esc(d.name)}</button>`).join("");
 
@@ -188,9 +178,7 @@ document.addEventListener("click", e => {
   if (b) $("#vehicle").scrollIntoView({behavior: reduced ? "auto" : "smooth"});
 });
 
-/* Impact */
-$("#impact-cards").innerHTML = DATA.impact.map(i =>
-  `<div class="card impact"><b><span class="count" data-value="${i.value}">0</span>${i.suffix}</b><p>${esc(i.text)}</p></div>`).join("");
+/* Impact: real values are in the HTML. JS only animates the display. */
 const impactObs = new IntersectionObserver(entries => entries.forEach(e => {
   if (!e.isIntersecting) return; impactObs.disconnect();
   animateCounts($("#impact"));
@@ -199,7 +187,7 @@ const impactObs = new IntersectionObserver(entries => entries.forEach(e => {
 impactObs.observe($("#impact"));
 
 /* Skills diagnostic scan */
-const groups = ["All", ...Object.keys(DATA.skills)];
+const groups = [...Object.keys(DATA.skills), "All"];
 $("#skill-filters").innerHTML = groups.map((g,i) =>
   `<button type="button" data-group="${esc(g)}" class="${i===0?"active":""}">${esc(g)}</button>`).join("");
 $("#skills-plain").innerHTML = Object.entries(DATA.skills).map(([g,items]) =>
@@ -231,7 +219,7 @@ $("#skill-filters").addEventListener("click", e => {
   runScan(b.dataset.group);
 });
 const skillObs = new IntersectionObserver(entries => entries.forEach(e => {
-  if (e.isIntersecting) { skillObs.disconnect(); runScan("All"); }
+  if (e.isIntersecting) { skillObs.disconnect(); runScan("Core"); }
 }), {threshold:.2});
 skillObs.observe($("#terminal"));
 
@@ -297,9 +285,9 @@ addEventListener("keydown", e => {
     t.hidden = false; setTimeout(() => t.hidden = true, 3600); }
 });
 
-/* Ignition button opens LinkedIn */
+/* Ignition button opens email */
 $("#ignition").addEventListener("click", function(){
   this.classList.add("starting");
-  $("#ignition-status").textContent = "Ignition on. Opening LinkedIn...";
-  setTimeout(() => window.open("https://www.linkedin.com/in/kavikondala-manoj", "_blank", "noopener"), reduced ? 0 : 700);
+  $("#ignition-status").textContent = "Ignition on. Opening your email app...";
+  setTimeout(() => location.href = "mailto:hello@manojkavikondala.com", reduced ? 0 : 700);
 });

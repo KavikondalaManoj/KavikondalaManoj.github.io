@@ -21,13 +21,13 @@ domains:[
 skills:{"Core":["OTA validation","SOTA / FOTA","HIL commissioning","Diagnostics verification","Active safety","Requirements traceability"],"Test tools":["dSPACE SCALEXIO, earlier roles","AutomationDesk","ModelDesk","CANoe","CANape"],"Protocols":["CAN / CAPL","UDS, ISO 14229","Diagnostic trouble codes","Automotive Ethernet"],"Automation":["Python","CI/CD validation","PyQt6","Git","Report automation"],"Process":["ASPICE","ISTQB practices","Lean Six Sigma","Scrum"],"Emerging":["Generative AI","Agentic AI"]},
 projects:[
 {name:"ARG, Automated Report Generation",problem:"Validation results assembled by hand.",solution:"Automated extraction, aggregation and reporting.",result:"Part of 4 hours to 45 minutes pipeline.",tech:"Python, reporting",url:"https://github.com/KavikondalaManoj/ARG-Automated_Report_Generation-"},
-{name:"Report Generating Tool",problem:"Reports took hours of manual analysis.",solution:"Automates engineering report generation.",result:"Faster, repeatable reports.",tech:"Python, automation",url:"https://github.com/KavikondalaManoj/Report-Generating-Tool"},
-{name:"BLF Time Extractor",problem:"Timestamps inside BLF logs were manual to find.",solution:"Extracts and analyses BLF timestamps.",result:"Log triage in minutes.",tech:"Python, CAN logs",url:"https://github.com/KavikondalaManoj"},
-{name:"DriveWidget",problem:"Drive space was hard to see at a glance.",solution:"PyQt6 drive monitor with real-time visibility.",result:"Always-visible storage status.",tech:"PyQt6, desktop",url:"https://github.com/KavikondalaManoj/DriveWidget"},
-{name:"PDF Tools",problem:"Repetitive PDF handling in documentation.",solution:"PDF automation utilities.",result:"Less manual document handling.",tech:"Python, documents",url:"https://github.com/KavikondalaManoj/PDF-Tools"},
-{name:"Quick Launcher Panel",problem:"Engineering apps took many clicks.",solution:"One panel, one click launch.",result:"Faster daily setup.",tech:"Python, productivity",url:"https://github.com/KavikondalaManoj/Quick_Launcher_Panel"}],
-certs:["ISTQB Certified Tester Foundation Level (CTFL), ISTQB, {YEAR}","Scrum Master Certified, {YEAR}","Lean Six Sigma Foundations, {YEAR}"],
-courses:["Automotive Over-the-Air Update, course, Udemy, {YEAR}","Generative AI and Agentic AI Practitioner, KPIT Academy, {YEAR}","Generative AI for Data Analytics, course, Udemy, {YEAR}"]
+{name:"Report Generating Tool",problem:"Reports took hours of manual analysis.",solution:"Automates engineering report generation.",result:"Repeatable engineering reports.",tech:"Python, automation",url:"https://github.com/KavikondalaManoj/Report-Generating-Tool"},
+{name:"BLF Time Extractor",problem:"Timestamps inside BLF logs were manual to find.",solution:"Extracts and analyses BLF timestamps.",result:"Extracted timestamps for log review.",tech:"Python, CAN logs",url:"https://github.com/KavikondalaManoj"},
+{name:"DriveWidget",problem:"Drive space was hard to see at a glance.",solution:"PyQt6 drive monitor with real-time visibility.",result:"Storage status visible at a glance.",tech:"PyQt6, desktop",url:"https://github.com/KavikondalaManoj/DriveWidget"},
+{name:"PDF Tools",problem:"Repetitive PDF handling in documentation.",solution:"PDF automation utilities.",result:"Repeatable PDF handling for documentation.",tech:"Python, documents",url:"https://github.com/KavikondalaManoj/PDF-Tools"},
+{name:"Quick Launcher Panel",problem:"Engineering apps took many clicks.",solution:"One panel, one click launch.",result:"Common engineering apps in one panel.",tech:"Python, productivity",url:"https://github.com/KavikondalaManoj/Quick_Launcher_Panel"}],
+certs:["ISTQB Certified Tester Foundation Level (CTFL), ISTQB","Scrum Master Certified","Lean Six Sigma Foundations"],
+courses:["Automotive Over-the-Air Update, course, Udemy","Generative AI and Agentic AI Practitioner, KPIT Academy","Generative AI for Data Analytics, course, Udemy"]
 };
 const $=s=>document.querySelector(s), reduced=matchMedia("(prefers-reduced-motion: reduce)").matches, mobile=matchMedia("(max-width:767px)").matches;
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -57,8 +57,8 @@ $("#drawer-close").onclick=()=>$("#drawer").hidden=true;
 $("#explore").onclick=()=>{explore=!explore;$("#explore-hint").textContent=explore?"Explore on. Drag car to rotate, click components.":"Drag to rotate. Click a component or a button below.";if(carApi)carApi.orbit(explore);};
 $("#mobile-roles").innerHTML=DATA.roles.map(r=>`<article class="mobile-role"><span class="mono">${r.v} · ${esc(r.dates)}</span><h3>${esc(r.org)}</h3><p><strong>${esc(r.role)}</strong></p><ul>${r.bullets.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></article>`).join("");
 $("#tool-strip").innerHTML=DATA.projects.map(p=>`<article class="tool"><h3>${esc(p.name)}</h3><p><strong>Problem:</strong> ${esc(p.problem)}</p><p><strong>What it does:</strong> ${esc(p.solution)}</p><p><strong>Result:</strong> ${esc(p.result)}</p><div class="chips"><span class="chip">${esc(p.tech)}</span></div><p><a href="${p.url}">GitHub</a></p></article>`).join("");
-$("#cert-list").innerHTML=DATA.certs.map(c=>`<li>◆ ${esc(c)}</li>`).join("");
-$("#course-list").innerHTML=DATA.courses.map(c=>`<li>◇ ${esc(c)}</li>`).join("");
+$("#cert-list").innerHTML=DATA.certs.map(c=>{const a=c.split(", ");return `<li class="badge"><strong>${esc(a[0])}</strong><small>${esc(a.slice(1).join(", "))}</small></li>`}).join("");
+$("#course-list").innerHTML=DATA.courses.map(c=>{const a=c.split(", ");return `<li class="badge course"><strong>${esc(a[0])}</strong><small>${esc(a.slice(1).join(", "))}</small></li>`}).join("");
 /* Skills */
 const groups=[...Object.keys(DATA.skills),"All"];
 $("#skill-filters").innerHTML=groups.map((g,i)=>`<button type="button" data-group="${esc(g)}" class="${i===0?"active":""}">${esc(g)}</button>`).join("");
@@ -86,62 +86,118 @@ if(window.gsap&&window.ScrollTrigger&&!mobile&&!reduced){
  gsap.to(".opening-text",{scale:.92,opacity:.35,scrollTrigger:{trigger:".opening",start:"top top",end:"bottom top",scrub:true}});
  ScrollTrigger.create({trigger:".drive-wrap",start:"top top",end:"bottom bottom",pin:".drive-pin",scrub:true,
   onUpdate:self=>{const i=Math.min(6,Math.floor(self.progress*7));if(i!==current)renderRole(i);}});
- gsap.to("#tool-strip",{x:()=>-( $("#tool-strip").scrollWidth-innerWidth+80),scrollTrigger:{trigger:".tools",start:"top top",end:"+=1200",pin:true,scrub:true}});
+ gsap.to(".hero-car",{xPercent:18,yPercent:55,opacity:.9,scrollTrigger:{trigger:".opening",start:"top top",end:"bottom top",scrub:true}});
+  const imp=gsap.timeline({scrollTrigger:{trigger:".impact",start:"top top",end:"+=3200",pin:true,scrub:true}});
+  imp.fromTo(".num-scene:nth-child(1) .from",{scale:1.25,opacity:1},{scale:.55,opacity:.35})
+     .fromTo(".num-scene:nth-child(1) .to",{scale:.7,opacity:.4},{scale:1.1,opacity:1},"<")
+     .from(".num-scene:nth-child(2) .bar i",{scaleX:0,transformOrigin:"left"})
+     .from(".packet-stream span",{x:0,opacity:0,stagger:.15},{x:520,opacity:1,stagger:.15})
+     .from(".regions div",{opacity:.25,y:30,stagger:.3});
+  gsap.to("#tool-strip",{x:()=>-( $("#tool-strip").scrollWidth-innerWidth+80),scrollTrigger:{trigger:".tools",start:"top top",end:"+=1200",pin:true,scrub:true}});
  ScrollTrigger.create({trigger:".statement",start:"top 75%",end:"bottom 45%",scrub:true,onUpdate:s=>{const spans=document.querySelectorAll("#statement span");spans.forEach((sp,i)=>sp.classList.toggle("on",i/spans.length<s.progress));}});
 }else{
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll("#statement span").forEach(s=>s.classList.add("on"));}));io.observe($(".statement"));
 }
-/* Lazy 3D procedural car. Original generic geometry, no model, no licence asset. */
-function load3D(){
- if(mobile||reduced)return;
- const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js";
- s.onload=init3D;s.onerror=fallback;document.head.appendChild(s);
-}
-if("requestIdleCallback" in window)requestIdleCallback(load3D,{timeout:2500});else setTimeout(load3D,1200);
-function init3D(){
+
+/* Car model source: Kenney Car Kit 3.1 sedan.glb, https://kenney.nl/assets/car-kit
+   Licence: Creative Commons Zero CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
+   Mirror pinned commit verified with License.txt in repo. Model 172 KB, under 1.5 MB.
+   Loaded with three.js r160 ES modules, GLTFLoader and DRACOLoader. */
+import * as THREE from "three";
+import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
+import {DRACOLoader} from "three/addons/loaders/DRACOLoader.js";
+const MODEL_URL="https://cdn.jsdelivr.net/gh/Arslan12216775/kenney_car-kit@153591d606970058a4d0e44aeadf435c2d3f89ed/Models/GLB%20format/sedan.glb";
+function load3D(){ if(mobile||reduced) return; init3D(); }
+if("requestIdleCallback" in window) requestIdleCallback(load3D,{timeout:2500}); else setTimeout(load3D,800);
+async function init3D(){
  try{
- const canvas=$("#car3d"),renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,2));
- const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(42,2,.1,100);camera.position.set(5.5,2.4,6.5);camera.lookAt(0,.5,0);
- scene.add(new THREE.AmbientLight(0xffffff,.8));const key=new THREE.DirectionalLight(0x38bdf8,2);key.position.set(4,6,4);scene.add(key);
- const car=new THREE.Group();scene.add(car);
- const glass=new THREE.MeshPhysicalMaterial({color:0x38bdf8,transparent:true,opacity:.16,roughness:.15,metalness:.1,side:THREE.DoubleSide});
- const edge=new THREE.LineBasicMaterial({color:0x38bdf8,transparent:true,opacity:.9});
- function box(w,h,d,x,y,z,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat||glass);m.position.set(x,y,z);car.add(m);const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),edge);e.position.copy(m.position);car.add(e);return m;}
- const body=box(4.8,.62,1.85,0,.55,0), cabin=box(2.3,.72,1.65,-.15,1.18,0);
- cabin.rotation.z=-.04;
- const comps={};
- const mat=c=>new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.25,transparent:true,opacity:.92});
- comps.ota=box(.5,.18,.5,.55,1.62,0,mat(0x38bdf8));
- const ant=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,.55),mat(0x38bdf8));ant.position.set(.8,1.9,0);car.add(ant);comps.antenna=ant;
- comps.gateway=box(.55,.35,.55,0,.62,0,mat(0x22d3a6));
- comps.hvac=box(.7,.42,1.1,1.05,.95,0,mat(0x60a5fa));
- comps.steering=box(.65,.16,.16,1.25,.78,.45,mat(0xf59e0b));comps.steering.rotation.z=.5;
- comps.body=box(.8,.5,.12,-.4,.72,.96,mat(0xa78bfa));
- comps.lighting=box(.18,.22,1.5,2.42,.68,0,mat(0xfde68a));
- const tail=box(.14,.2,1.45,-2.42,.72,0,mat(0xef4444));
- comps.brakes=new THREE.Group();car.add(comps.brakes);
- [[1.65,.95],[1.65,-.95],[-1.65,.95],[-1.65,-.95]].forEach(p=>{
-  const wheel=new THREE.Mesh(new THREE.TorusGeometry(.42,.13,12,32),mat(0xe6ebf2));wheel.position.set(p[0],.42,p[1]);comps.brakes.add(wheel);
-  const disc=new THREE.Mesh(new THREE.CylinderGeometry(.27,.27,.06,24),mat(0xef4444));disc.rotation.x=Math.PI/2;disc.position.set(p[0],.42,p[1]);comps.brakes.add(disc);
- });
- const lines=[];
- Object.values(comps).forEach(c=>{if(!c.position)return;const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,.62,0),c.position.clone()]);const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:0x22d3a6,transparent:true,opacity:.55}));car.add(l);lines.push(l);});
- let target=new THREE.Vector3(0,.6,0),camTarget=camera.position.clone(),orbit=false,drag=false,px=0;
- canvas.addEventListener("pointerdown",e=>{drag=true;px=e.clientX;});addEventListener("pointerup",()=>drag=false);
- canvas.addEventListener("pointermove",e=>{if(!drag||!orbit)return;car.rotation.y+=(e.clientX-px)*.008;px=e.clientX;});
- function resize(){const r=canvas.parentElement.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();}
- resize();addEventListener("resize",resize);
- let visible=true;new IntersectionObserver(es=>visible=es[0].isIntersecting).observe(canvas);
- const pos={ota:[3,2.6,4],brakes:[4,1.2,4.5],body:[-1,1.6,6],steering:[4.2,1.8,3.5],hvac:[3.6,2,3],lighting:[5.5,1.4,3],gateway:[3.5,2.2,5]};
- carApi={glow(id){Object.entries(comps).forEach(([k,c])=>{c.traverse?.(o=>{if(o.material&&o.material.emissiveIntensity!==undefined)o.material.emissiveIntensity=k===id?1.4:.22;});if(c.material&&c.material.emissiveIntensity!==undefined)c.material.emissiveIntensity=k===id?1.4:.22;});},
- focus(id){const p=pos[id]||pos.gateway;camTarget.set(p[0],p[1],p[2]);this.glow(id);},
- orbit(v){orbit=v;}};
- $("#skeleton").hidden=true;carApi.focus(DATA.roles[current].domain);
- (function tick(t){requestAnimationFrame(tick);if(!visible)return;camera.position.lerp(camTarget,.045);camera.lookAt(target);
-  if(!orbit)car.rotation.y=Math.sin(t*.00025)*.14;
-  comps.gateway.scale.setScalar(1+Math.sin(t*.004)*.06);
-  lines.forEach((l,i)=>l.material.opacity=.35+Math.abs(Math.sin(t*.003+i))*.45);
-  renderer.render(scene,camera);})(0);
- }catch(e){fallback();}
+  const canvas=$("#car3d"), stage=$("#car-stage");
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(40,2,.1,100);
+  scene.add(new THREE.AmbientLight(0xffffff,.9));
+  const key=new THREE.DirectionalLight(0x38bdf8,2.2); key.position.set(4,7,5); scene.add(key);
+  const car=new THREE.Group(); scene.add(car);
+  const fresnel=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,
+   uniforms:{c:{value:new THREE.Color(0x38bdf8)}},
+   vertexShader:"varying vec3 vN;varying vec3 vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalMatrix*normal;vV=-mv.xyz;gl_Position=projectionMatrix*mv;}",
+   fragmentShader:"uniform vec3 c;varying vec3 vN;varying vec3 vV;void main(){float f=pow(1.-abs(dot(normalize(vN),normalize(vV))),2.2);gl_FragColor=vec4(c,.08+f*.75);}"});
+  const draco=new DRACOLoader(); draco.setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/");
+  const loader=new GLTFLoader(); loader.setDRACOLoader(draco);
+  const gltf=await loader.loadAsync(MODEL_URL);
+  const model=gltf.scene;
+  // Normalize: length along X about 4.8, ground y=0, centered.
+  const box0=new THREE.Box3().setFromObject(model), size=box0.getSize(new THREE.Vector3()), ctr=box0.getCenter(new THREE.Vector3());
+  model.position.sub(ctr); const wrap=new THREE.Group(); wrap.add(model);
+  const len=Math.max(size.x,size.z), sc=4.8/len; wrap.scale.setScalar(sc);
+  if(size.z>size.x) wrap.rotation.y=Math.PI/2;
+  wrap.position.y=(size.y*sc)/2; car.add(wrap);
+  model.traverse(o=>{ if(o.isMesh){ const n=(o.name||"").toLowerCase();
+    o.material=(n.includes("wheel")||n.includes("tire")||n.includes("tyre"))?new THREE.MeshStandardMaterial({color:0x111827,roughness:.8}):fresnel; }});
+  const mat=c=>new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.3,transparent:true,opacity:.95});
+  const comps={};
+  function part(id,geo,color,x,y,z){const m=new THREE.Mesh(geo,mat(color));m.position.set(x,y,z);m.userData.id=id;car.add(m);comps[id]=m;return m;}
+  part("ota",new THREE.BoxGeometry(.55,.16,.5),0x38bdf8,-.2,1.42,0);
+  const ant=part("antenna",new THREE.CylinderGeometry(.015,.015,.5),0x38bdf8,-.45,1.72,0);
+  part("gateway",new THREE.BoxGeometry(.55,.32,.55),0x22d3a6,0,.58,0);
+  part("hvac",new THREE.BoxGeometry(.65,.4,1.05),0x60a5fa,1.05,.88,0);
+  const steer=part("steering",new THREE.TorusGeometry(.24,.045,10,28),0xf59e0b,1.28,.92,.42); steer.rotation.y=.5;
+  part("eps",new THREE.CylinderGeometry(.13,.13,.42,16),0xf59e0b,1.55,.48,.55);
+  part("body",new THREE.BoxGeometry(.85,.48,.1),0xa78bfa,-.35,.72,.88);
+  part("tailgate",new THREE.BoxGeometry(.12,.5,1.25),0xa78bfa,-2.28,.82,0);
+  part("lighting",new THREE.BoxGeometry(.14,.2,1.35),0xfde68a,2.34,.66,0);
+  part("tail",new THREE.BoxGeometry(.12,.18,1.3),0xef4444,-2.36,.72,0);
+  comps.brakes=new THREE.Group(); comps.brakes.position.set(1.55,.42,.82); car.add(comps.brakes);
+  [[1.55,.82],[1.55,-.82],[-1.55,.82],[-1.55,-.82]].forEach(pt=>{
+    const disc=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.05,24),mat(0xef4444));
+    disc.rotation.x=Math.PI/2; disc.position.set(pt[0]-1.55,0,pt[1]-.82); comps.brakes.add(disc);
+    const cal=new THREE.Mesh(new THREE.BoxGeometry(.14,.2,.1),mat(0xf59e0b));
+    cal.position.set(pt[0]-1.38,.08,pt[1]-.82); comps.brakes.add(cal);});
+  // Wiring lines plus travelling pulses from gateway
+  const pulses=[], targets=["ota","hvac","steering","body","lighting","brakes","tailgate"];
+  targets.forEach((id,i)=>{const to=comps[id].position;
+    const g=new THREE.BufferGeometry().setFromPoints([comps.gateway.position,to]);
+    car.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:0x22d3a6,transparent:true,opacity:.5})));
+    const pulse=new THREE.Mesh(new THREE.SphereGeometry(.045,10,10),mat(0x22d3a6)); car.add(pulse);
+    pulses.push({pulse,to,off:i/targets.length});});
+  // Camera framing: whole car with padding at any aspect
+  let camDir=new THREE.Vector3(1,.45,1.25).normalize(), orbit=false, drag=false, px=0, rotY=0;
+  function frame(){const r=stage.getBoundingClientRect(); renderer.setSize(r.width,r.height,false);
+    camera.aspect=r.width/Math.max(1,r.height); camera.updateProjectionMatrix();
+    const vf=camera.fov*Math.PI/180, hf=2*Math.atan(Math.tan(vf/2)*camera.aspect);
+    const dist=3.05/Math.sin(Math.min(vf,hf)/2); // radius incl padding
+    camera.position.copy(camDir).multiplyScalar(dist).add(new THREE.Vector3(0,.65,0));
+    camera.lookAt(0,.65,0);}
+  frame(); addEventListener("resize",frame);
+  canvas.addEventListener("pointerdown",e=>{drag=true;px=e.clientX;});
+  addEventListener("pointerup",()=>drag=false);
+  canvas.addEventListener("pointermove",e=>{if(drag&&orbit){rotY+=(e.clientX-px)*.008;px=e.clientX;}});
+  const anchor={ota:comps.ota,brakes:comps.brakes,body:comps.body,steering:comps.steering,hvac:comps.hvac,lighting:comps.lighting,gateway:comps.gateway};
+  const markers={}; document.querySelectorAll(".hotspot").forEach(b=>markers[b.dataset.domain]=b);
+  const v=new THREE.Vector3(), camV=new THREE.Vector3();
+  function projectMarkers(){
+    const r=stage.getBoundingClientRect();
+    Object.entries(anchor).forEach(([id,obj])=>{
+      obj.getWorldPosition(v); const world=v.clone(); v.project(camera);
+      const facing=world.clone().sub(new THREE.Vector3(0,.65,0)).normalize()
+        .dot(camera.position.clone().sub(world).normalize());
+      const b=markers[id]; if(!b)return;
+      const hide=v.z>1||v.z<-1||(Math.abs(world.z)>.35&&facing<-.15);
+      b.hidden=hide;
+      if(!hide){b.style.left=((v.x*.5+.5)*r.width)+"px"; b.style.top=((-v.y*.5+.5)*r.height)+"px";}
+    });}
+  const dirs={ota:[.8,.7,1.2],brakes:[1.1,.35,1.2],body:[-.4,.5,1.5],steering:[1.2,.55,.9],hvac:[1.1,.75,.9],lighting:[1.5,.4,.8],gateway:[1,.65,1.3]};
+  carApi={glow(id){Object.entries(comps).forEach(([k,c])=>c.traverse(o=>{if(o.material&&o.material.emissiveIntensity!==undefined)o.material.emissiveIntensity=(k===id||(id==="body"&&k==="tailgate")||(id==="lighting"&&k==="tail"))?1.6:.28;}));},
+   focus(id){const d=dirs[id]||dirs.gateway; camDir=new THREE.Vector3(d[0],d[1],d[2]).normalize(); frame(); this.glow(id);},
+   orbit(vv){orbit=vv;}};
+  const sk=$("#skeleton"); sk.classList.add("done"); setTimeout(()=>sk.remove(),700);
+  carApi.focus(DATA.roles[current].domain);
+  let visible=true; new IntersectionObserver(es=>visible=es[0].isIntersecting).observe(canvas);
+  (function tick(t){requestAnimationFrame(tick); if(!visible)return;
+    car.rotation.y=orbit?rotY:Math.sin(t*.00022)*.10;
+    comps.gateway.scale.setScalar(1+Math.sin(t*.004)*.06);
+    pulses.forEach(p=>{const k=(t*.00035+p.off)%1; p.pulse.position.lerpVectors(comps.gateway.position,p.to,k);});
+    renderer.render(scene,camera); projectMarkers();})(0);
+ }catch(e){ fallback(); }
 }

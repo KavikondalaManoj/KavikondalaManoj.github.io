@@ -103,12 +103,14 @@ if(window.gsap&&window.ScrollTrigger&&!mobile&&!reduced){
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll("#statement span").forEach(s=>s.classList.add("on"));}));io.observe($(".statement"));
 }
 
-/* Car model source: Kenney Car Kit 3.1 sedan.glb, https://kenney.nl/assets/car-kit
-   Licence: Creative Commons Zero CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
-   Mirror pinned commit verified with License.txt in repo. Model 172 KB, under 1.5 MB.
-   Loaded with three.js r160 ES modules, GLTFLoader and DRACOLoader. */
+/* Sketchfab Future Car by 3DHaupt assessed and NOT used: CC Attribution would allow
+   commercial use with credit, but page has NoAI tag, gated download, 130.6k triangles,
+   separate parts and file size unverified. Safer model used:
+   Fin-back hypercar prototype, 3DAssets.dev, CC0 1.0 Universal,
+   https://3dassets.dev/assets/endurance-and-gt-paddock-hypercar-prototype-65b53336
+   CDN GLB 307,988 bytes, CORS enabled, generic unbranded, named wheel/door pivots. */
 let THREE,GLTFLoader,DRACOLoader;
-const MODEL_URL="https://cdn.jsdelivr.net/gh/Arslan12216775/kenney_car-kit@153591d606970058a4d0e44aeadf435c2d3f89ed/Models/GLB%20format/sedan.glb";
+const MODEL_URL="https://cdn.3dassets.dev/assets/14835/v1/model.glb";
 function load3D(){ if(mobile||reduced) return; init3D(); }
 if("requestIdleCallback" in window) requestIdleCallback(load3D,{timeout:2500}); else setTimeout(load3D,800);
 async function init3D(){
@@ -122,7 +124,7 @@ async function init3D(){
   const scene=new THREE.Scene();
   const camera=new THREE.PerspectiveCamera(40,2,.1,100);
   scene.add(new THREE.AmbientLight(0xffffff,.9));
-  const key=new THREE.DirectionalLight(0x38bdf8,2.2); key.position.set(4,7,5); scene.add(key);
+  const key=new THREE.DirectionalLight(0xffffff,2.6); const rim=new THREE.PointLight(0xf472b6,18,12); rim.position.set(-4,3,-3); scene.add(rim); const fill=new THREE.PointLight(0xfbbf24,12,12); fill.position.set(4,2,-4); scene.add(fill); key.position.set(4,7,5); scene.add(key);
   const car=new THREE.Group(); scene.add(car);
   const fresnel=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,
    uniforms:{c:{value:new THREE.Color(0x38bdf8)}},
@@ -136,15 +138,18 @@ async function init3D(){
   const box0=new THREE.Box3().setFromObject(model), size=box0.getSize(new THREE.Vector3()), ctr=box0.getCenter(new THREE.Vector3());
   model.position.sub(ctr); const wrap=new THREE.Group(); wrap.add(model);
   const len=Math.max(size.x,size.z), sc=4.8/len;
-  // Kenney sedan is toy-proportioned (height/length about 0.51). Squash Y so
-  // roof, wheels and components sit at sedan proportions inside the arches.
-  wrap.scale.set(sc,sc*.62,sc);
+    wrap.scale.set(sc,sc,sc);
   if(size.z>size.x) wrap.rotation.y=Math.PI/2;
-  wrap.position.y=(size.y*sc*.62)/2; car.add(wrap);
+  wrap.position.y=(size.y*sc)/2; car.add(wrap);
+  const paint=[0x0ea5e9,0x2563eb,0x7c3aed,0xdb2777,0xf59e0b,0x14b8a6]; let paintI=0;
   model.traverse(o=>{ if(o.isMesh){ const n=(o.name||"").toLowerCase();
-    o.material=(n.includes("wheel")||n.includes("tire")||n.includes("tyre"))?new THREE.MeshStandardMaterial({color:0x0b1220,roughness:.65,metalness:.25}):fresnel;
-    if(!n.includes("wheel")){const edges=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,24),
-      new THREE.LineBasicMaterial({color:0x7dd3fc,transparent:true,opacity:.35}));o.add(edges);} }});
+    const wheel=n.includes("wheel")||n.includes("tire")||n.includes("tyre");
+    const glass=n.includes("glass")||n.includes("window")||n.includes("canopy");
+    o.material=wheel?new THREE.MeshStandardMaterial({color:0x111827,roughness:.55,metalness:.35})
+      :glass?new THREE.MeshPhysicalMaterial({color:0x67e8f9,roughness:.08,metalness:.1,transparent:true,opacity:.55})
+      :new THREE.MeshPhysicalMaterial({color:paint[paintI++%paint.length],roughness:.22,metalness:.75,clearcoat:.8,transparent:true,opacity:.94});
+    if(!wheel){const edges=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,32),
+      new THREE.LineBasicMaterial({color:0xa5f3fc,transparent:true,opacity:.28}));o.add(edges);} }});
   const mat=c=>new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.18,transparent:true,opacity:.86});
   const comps={};
   function part(id,geo,color,x,y,z){const m=new THREE.Mesh(geo,mat(color));m.position.set(x,y,z);m.userData.id=id;car.add(m);comps[id]=m;return m;}
@@ -217,3 +222,47 @@ async function init3D(){
     renderer.render(scene,camera); projectMarkers();})(0);
  }catch(e){ clearTimeout(loadTimer); fallback(); }
 }
+
+/* Buddy guide + EN/Japanese toggle */
+let lang="en", tourTimer=null;
+const BUDDY=[
+{badge:"HIL",color:"#22d3ee",en:"Hi, I am Buddy. In this tenure Manoj worked on HIL and active safety. Look at the brakes and chassis glowing on the car.",ja:"こんにちは、バディです。この時期、マノジはHILとアクティブセーフティを担当しました。車のブレーキとシャシーが光っています。"},
+{badge:"LIGHTING",color:"#fbbf24",en:"Next stop, exterior lighting at KPIT Ford programs. Buddy points to the headlamps and tail lamps.",ja:"次はKPITのFordプログラムで担当した外装ランプです。ヘッドランプとテールランプを見てください。"},
+{badge:"HVAC",color:"#60a5fa",en:"In Germany and Pune, Manoj verified HVAC climate ECUs and diagnostics. The climate unit inside the dashboard is highlighted.",ja:"ドイツとプネーでは、空調ECUの検証と診断を担当しました。ダッシュボード内の空調ユニットが光っています。"},
+{badge:"EPS",color:"#f59e0b",en:"Here Manoj led electric power steering validation. Buddy shows the steering column and EPS motor.",ja:"ここでは電動パワーステアリングの検証をリードしました。ステアリングコラムとEPSモーターを示しています。"},
+{badge:"BODY",color:"#a78bfa",en:"Body electronics time. Manoj coordinated powered tailgate and electronic power window validation. Doors and tailgate glow.",ja:"ボディ電子制御の時期です。電動テールゲートとパワーウインドウの検証を調整しました。ドアとテールゲートが光っています。"},
+{badge:"HIL",color:"#f472b6",en:"Back to HIL and active safety with ZF TCI client program. Brake discs and calipers are the work area.",ja:"ZF TCIクライアントプログラムで、再びHILとアクティブセーフティです。ブレーキディスクとキャリパーが担当領域です。"},
+{badge:"OTA",color:"#2dd4bf",en:"Current role. Manoj is Senior Test Leader at KPIT Technologies, supporting client Honda R&D in Japan. Connected vehicle OTA updates are the work area.",ja:"現在の役割です。マノジはKPIT Technologiesのシニアテストリーダーで、日本のHonda R&Dをクライアントとして支援しています。担当領域はコネクテッドカーのOTAアップデートです。"}];
+const JA={"Career drive":"キャリアドライブ","Impact":"インパクト","Tools":"ツール","Skills":"スキル","About":"概要","Resume":"履歴書","Contact":"連絡先",
+"Automotive validation, engineered":"自動車検証を、エンジニアリングで。","Senior Test Leader · Automotive HIL, OTA and SDV Validation":"シニアテストリーダー · 自動車HIL、OTA、SDV検証",
+"I make connected vehicle updates safe to ship.":"コネクテッドカーのアップデートを、安全に届けられるようにします。",
+"KPIT Technologies, supporting client Honda R&D in Japan. 13+ years in automotive validation since 2013.":"KPIT Technologies所属、日本のHonda R&Dをクライアントとして支援。2013年から13年以上の自動車検証経験。",
+"Download Resume":"履歴書を見る","Explore my career ↓":"キャリアを見る ↓","One car. Seven versions of my career.":"1台の車。7つのキャリアバージョン。",
+"Scroll. The car stays. The story moves, oldest to current.":"スクロールしてください。車はそのまま、物語が古い順に進みます。",
+"Tools I built":"開発したツール","Skills diagnostic scan":"スキル診断スキャン","Credentials":"資格と講座","Writing":"記事","Start the engine":"エンジンを始動",
+"Buddy guide":"バディガイド","← Prev":"← 前へ","Next →":"次へ →","▶ Buddy tour":"▶ バディツアー","⏸ Stop tour":"⏸ ツアー停止","Explore freely":"自由に探索"};
+const EN_TEXT=new Map();
+function applyLang(){
+ document.documentElement.lang=lang==="ja"?"ja":"en";
+ document.querySelectorAll("h1,h2,h3,p,a,button,span,strong").forEach(el=>{
+  if(el.children.length) return; const t=el.textContent.trim(); if(!t)return;
+  if(!EN_TEXT.has(el))EN_TEXT.set(el,t);
+  const en=EN_TEXT.get(el); el.textContent=lang==="ja"?(JA[en]||en):en;});
+ $("#lang-toggle").textContent=lang==="ja"?"English":"日本語";
+ updateBuddy();
+}
+function updateBuddy(){const b=BUDDY[current];if(!b)return;
+ $("#buddy-badge").textContent=b.badge;$("#buddy").style.setProperty("--buddy",b.color);
+ $("#buddy-title").textContent=lang==="ja"?"バディガイド":"Buddy guide";
+ $("#buddy-text").textContent=lang==="ja"?b.ja:b.en;}
+const baseRenderRole=renderRole;
+renderRole=function(i){baseRenderRole(i);updateBuddy();};
+$("#buddy-prev").onclick=()=>renderRole(current-1);
+$("#buddy-next").onclick=()=>renderRole(current+1);
+$("#buddy-tour").onclick=e=>{
+ if(tourTimer){clearInterval(tourTimer);tourTimer=null;e.target.textContent=lang==="ja"?"▶ バディツアー":"▶ Buddy tour";return;}
+ e.target.textContent=lang==="ja"?"⏸ ツアー停止":"⏸ Stop tour";
+ tourTimer=setInterval(()=>{if(current>=6){clearInterval(tourTimer);tourTimer=null;$("#buddy-tour").textContent=lang==="ja"?"▶ バディツアー":"▶ Buddy tour";return;}renderRole(current+1);},3200);};
+$("#lang-toggle").onclick=()=>{lang=lang==="ja"?"en":"ja";applyLang();};
+$("#theme-toggle").onclick=e=>{const day=document.body.classList.toggle("day");e.target.textContent=day?"🌙 Night":"☀ Day";};
+updateBuddy();

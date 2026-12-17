@@ -189,3 +189,30 @@ section{padding-top:clamp(2.2rem,5vw,4rem);padding-bottom:clamp(2.2rem,5vw,4rem)
  .role-panel{align-self:center;min-height:min(54dvh,540px);justify-content:space-between;gap:.55rem}
  .role-panel ul{display:grid;gap:.45rem}
 }
+
+/* Colourful redesign, buddy, Japanese, light sections */
+:root{--bg:#071426;--bg2:#0b1d3a;--panel:#12284d;--panel2:#17315e;--line:#2b4a7d;--cyan:#22d3ee;--teal:#2dd4bf;--amber:#fbbf24;--violet:#a78bfa;--pink:#f472b6;--text:#f1f7ff;--muted:#b8c9e6}
+body{background:linear-gradient(160deg,#071426,#102a5c 42%,#3b1d5e 78%,#071426);background-attachment:fixed}
+.nav{background:#071426e8}.btn.primary{background:linear-gradient(90deg,var(--cyan),var(--teal));color:#04202b}
+.gauge:nth-child(1){border-top:5px solid var(--cyan)}.gauge:nth-child(2){border-top:5px solid var(--violet)}.gauge:nth-child(3){border-top:5px solid var(--amber)}.gauge:nth-child(4){border-top:5px solid var(--pink)}
+.gauge:nth-child(2) .arc{stroke:var(--violet)}.gauge:nth-child(3) .arc{stroke:var(--amber)}.gauge:nth-child(4) .arc{stroke:var(--pink)}
+.impact .num-scene:nth-child(1){background:linear-gradient(145deg,#0e3a5d,#155e75)}.impact .num-scene:nth-child(2){background:linear-gradient(145deg,#3b2a6d,#6d28d9)}.impact .num-scene:nth-child(3){background:linear-gradient(145deg,#064e4a,#0f766e)}.impact .num-scene:nth-child(4){background:linear-gradient(145deg,#5b3a08,#92400e)}
+.skills,.about,.writing{background:linear-gradient(180deg,#f4f8ff,#e0f2fe);color:#10233f;border-radius:32px;margin-top:1rem;margin-bottom:1rem}
+.skills h2,.about h2,.writing h2{color:#0b2a5b}.skills .plain{color:#334155}.about .mk{background:radial-gradient(circle,#fef3c7,#f59e0b);color:#451a03;border-color:var(--violet)}
+.writing .card{background:#fff;color:#10233f;border-color:#bfdbfe}.writing .card p{color:#475569}
+.toggles{display:flex;gap:.5rem}.toggles button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:linear-gradient(90deg,#164e63,#4c1d95);color:#fff;font-weight:800;padding:.5rem .9rem;cursor:pointer}
+body.day{--bg:#eef6ff;--panel:#ffffff;--panel2:#eef6ff;--line:#bfdbfe;--text:#10233f;--muted:#475569;background:linear-gradient(160deg,#eff6ff,#fef3c7 55%,#ede9fe)}
+body.day .nav{background:#ffffffee}body.day .logo{color:#10233f}body.day .btn{color:#10233f;background:#fff}body.day .btn.primary{color:#04202b}
+body.day .role-panel,body.day .gauge,body.day .tool,body.day .cred-grid>div{background:#fff}
+.buddy{display:flex;gap:1rem;align-items:center;background:linear-gradient(135deg,#164e63,#4c1d95 60%,#9d174d);border:2px solid #67e8f9;border-radius:24px;padding:1rem;margin:1rem 0;box-shadow:0 18px 50px #0007}
+.buddy-avatar{position:relative;flex:0 0 92px;text-align:center;animation:buddyBob 2.4s ease-in-out infinite}
+.buddy-face{width:82px;height:82px;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fef9c3,#fbbf24 58%,#f97316);border:4px solid #fff;position:relative}
+.buddy-face .eye{position:absolute;top:30px;width:10px;height:14px;border-radius:50%;background:#1e293b}.buddy-face .eye:first-child{left:24px}.buddy-face .eye:nth-child(2){right:24px}
+.buddy-face .smile{position:absolute;left:26px;top:45px;width:28px;height:16px;border-bottom:5px solid #7c2d12;border-radius:50%}
+.buddy-badge{display:inline-block;margin-top:.45rem;background:var(--buddy,#22d3ee);color:#082f49;font-weight:900;border-radius:999px;padding:.2rem .7rem}
+.buddy-bubble{background:#fff;color:#10233f;border-radius:18px;padding:.9rem 1rem;flex:1;position:relative}
+.buddy-bubble p{margin:.3rem 0}.buddy-controls{display:flex;gap:.5rem;flex-wrap:wrap}.buddy-controls button{min-height:44px;border-radius:999px;border:2px solid #0ea5e9;background:#e0f2fe;color:#075985;font-weight:800;padding:.45rem .9rem;cursor:pointer}
+@keyframes buddyBob{50%{transform:translateY(-7px) rotate(-2deg)}}
+@media(min-width:768px){.drive-pin{grid-template-areas:"head head" "buddy buddy" "panel car" "actions actions" "buttons buttons";grid-template-rows:auto auto minmax(0,1fr) auto auto}.buddy{grid-area:buddy;margin:0;padding:.65rem .9rem}.buddy-avatar{flex-basis:72px}.buddy-face{width:62px;height:62px}.buddy-face .eye{top:22px}.buddy-face .smile{left:19px;top:34px;width:22px}.car-stage{background:radial-gradient(700px 360px at 50% 20%,#0ea5e955,transparent),linear-gradient(180deg,#12356e,#1e1b4b 70%,#831843)}}
+@media(max-width:767px){.toggles button{padding:.4rem .65rem}.buddy{align-items:flex-start}.nav{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.buddy-avatar{animation:none}}

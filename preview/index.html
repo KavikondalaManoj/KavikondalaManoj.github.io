@@ -19,7 +19,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <div id="progress" aria-hidden="true"></div>
 <header class="nav"><a class="logo" href="#top">Manoj<span>.</span>Kavikondala</a>
-<nav aria-label="Main"><a href="#drive">Career drive</a><a href="#impact">Impact</a><a href="#tools">Tools</a><a href="#skills">Skills</a><a href="#about">About</a><a href="/resume.html">Resume</a><a href="#contact">Contact</a></nav></header>
+<nav aria-label="Main" id="main-nav"><a href="#drive">Career drive</a><a href="#impact">Impact</a><a href="#tools">Tools</a><a href="#skills">Skills</a><a href="#about">About</a><a href="/resume.html">Resume</a><a href="#contact">Contact</a></nav><div class="toggles"><button id="lang-toggle" type="button" aria-label="Switch language">日本語</button><button id="theme-toggle" type="button" aria-label="Toggle day night">☀ Day</button></div></header>
 <main id="main">
 <section class="scene opening" id="top"><div class="hero-car" aria-hidden="true"><svg viewBox="0 0 900 360"><path d="M70 250 C90 190 170 175 260 165 C320 95 430 70 540 82 C650 94 720 150 800 180 C845 195 855 225 845 250 L760 255 A62 62 0 0 0 640 255 L300 255 A62 62 0 0 0 180 255 Z" fill="none" stroke="#38BDF8" stroke-width="3"/><circle cx="240" cy="258" r="52" fill="none" stroke="#E6EBF2" stroke-width="8"/><circle cx="700" cy="258" r="52" fill="none" stroke="#E6EBF2" stroke-width="8"/></svg></div>
  <div class="opening-text"><p class="eyebrow">Automotive validation, engineered</p>
@@ -44,10 +44,15 @@
    <div class="rail" id="rail" role="group" aria-label="Jump to role"></div></div>
   <div class="car-stage" id="car-stage">
    <canvas id="car3d" aria-label="3D X-ray car. Domains: OTA antenna, brakes, body, steering, HVAC, lighting, central gateway diagnostics."></canvas>
-   <div class="skeleton" id="skeleton" aria-hidden="true">Loading digital twin...</div>
+   <div class="skeleton" id="skeleton" aria-hidden="true">Loading colourful digital twin...</div>
    <div class="fallback" id="fallback" hidden></div>
    <div id="hotspots"></div>
   </div>
+  <aside class="buddy" id="buddy" aria-live="polite">
+   <div class="buddy-avatar" aria-hidden="true"><div class="buddy-face"><span class="eye"></span><span class="eye"></span><span class="smile"></span></div><span class="buddy-badge" id="buddy-badge">HIL</span></div>
+   <div class="buddy-bubble"><strong id="buddy-title">Buddy guide</strong><p id="buddy-text"></p>
+   <div class="buddy-controls"><button type="button" id="buddy-prev">← Prev</button><button type="button" id="buddy-tour">▶ Buddy tour</button><button type="button" id="buddy-next">Next →</button></div></div>
+  </aside>
   <article class="role-panel" id="role-panel" aria-live="polite"></article>
   <div class="drive-actions"><button class="btn ghost" id="explore" type="button">Explore freely</button>
   <span class="hint" id="explore-hint">Drag to rotate. Click a component or a button below.</span></div>
@@ -104,7 +109,7 @@
 <div class="contact-links"><a href="mailto:hello@manojkavikondala.com">hello@manojkavikondala.com</a><span aria-hidden="true">·</span><a href="https://www.linkedin.com/in/kavikondala-manoj">LinkedIn</a><span aria-hidden="true">·</span><a href="https://github.com/KavikondalaManoj">GitHub</a><span aria-hidden="true">·</span><a href="/resume.html">Resume</a></div>
 </section>
 </main>
-<footer><p>© 2026 Manoj Kavikondala</p>
+<footer><p>© 2026 Manoj Kavikondala · Preview car: Fin-back hypercar prototype, CC0, 3DAssets.dev</p>
 <p class="foot-links"><a href="mailto:hello@manojkavikondala.com">hello@manojkavikondala.com</a><span aria-hidden="true">·</span><a href="https://www.linkedin.com/in/kavikondala-manoj">LinkedIn</a><span aria-hidden="true">·</span><a href="https://github.com/KavikondalaManoj">GitHub</a></p>
 <a class="gear" href="#top" aria-label="Back to top">⚙ ↑</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>

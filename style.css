@@ -136,3 +136,4 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted)}
 @media(max-width:900px){#term-lines{grid-template-columns:repeat(2,1fr)}.region-cards{grid-template-columns:1fr}}
 @media(max-width:640px){#term-lines{grid-template-columns:1fr}.fuel{display:flex}.fuel-track{width:40px}.hotspot-label{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}#cursor-glow{display:none}}
+.foot-links{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap}

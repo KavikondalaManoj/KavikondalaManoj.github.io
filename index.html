@@ -21,7 +21,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Manoj Kavikondala","jobTitle":"Senior Test Leader","worksFor":{"@type":"Organization","name":"KPIT Technologies"},"url":"https://manojkavikondala.com/","image":"https://manojkavikondala.com/assets/images/manoj-portrait.webp","email":"mailto:hello@manojkavikondala.com","address":{"@type":"PostalAddress","addressCountry":"JP"},"knowsAbout":["Automotive validation","Over-the-air updates","Hardware-in-the-loop testing","UDS diagnostics","Python test automation","ASPICE"],"sameAs":["https://www.linkedin.com/in/kavikondala-manoj","https://github.com/KavikondalaManoj"]}</script>
-<link rel="stylesheet" href="/style.css?v=20261218b">
+<script>try{var t=localStorage.getItem("mk-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="/style.css?v=20261218c">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,6 +38,10 @@
       <a href="#about">About</a>
       <a href="/resume.html">Résumé</a>
     </nav>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme" aria-pressed="false" title="Switch theme">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8z"/></svg>
+    </button>
     <a class="btn btn-sm btn-dark" href="mailto:hello@manojkavikondala.com">Get in touch</a>
   </div>
 </header>
@@ -76,6 +81,7 @@
       <p class="eyebrow">Career garage</p>
       <h2 id="career-h">One car. Seven roles. Every system I have validated.</h2>
       <p class="sec-sub">My career, mapped onto the vehicle. Choose a role, or a marker on the car, to see what I worked on there. Use the arrow keys or play the tour.</p>
+      <p class="hint">Interactive: click a role or a numbered marker on the car</p>
     </div>
 
     <div class="roles" id="roles" role="tablist" aria-label="Career roles, oldest to current"></div>
@@ -272,6 +278,6 @@
   </div>
 </footer>
 
-<script src="/script.js?v=20261218a" defer></script>
+<script src="/script.js?v=20261218c" defer></script>
 </body>
 </html>

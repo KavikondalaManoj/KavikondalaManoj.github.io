@@ -252,6 +252,36 @@
     addEventListener("scroll", f, { passive: true }); f();
   }
 
+
+  function themeToggle() {
+    var b = $("#theme-toggle"), root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
+    if (!b) return;
+    function apply(t, save) {
+      root.setAttribute("data-theme", t);
+      var light = t === "light";
+      b.setAttribute("aria-pressed", light ? "true" : "false");
+      b.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+      if (meta) meta.setAttribute("content", light ? "#faf7f2" : "#080706");
+      if (save) { try { localStorage.setItem("mk-theme", t); } catch (e) {} }
+    }
+    apply(root.getAttribute("data-theme") === "light" ? "light" : "dark", false);
+    b.addEventListener("click", function () { apply(root.getAttribute("data-theme") === "light" ? "dark" : "light", true); });
+  }
+
+
+  /* Play the tour once, the first time the career section comes into view. Any click stops it. */
+  function autoTour() {
+    var sec = $("#career");
+    if (!sec || reduced || !("IntersectionObserver" in window)) return;
+    var done = false;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && !done) { done = true; io.disconnect(); if (!timer) startTour(); }
+      });
+    }, { threshold: 0.45 });
+    io.observe(sec);
+  }
+
   function init() {
     renderRoles(); select(cur);
     renderTools(); renderSkills(); renderCreds();
@@ -261,7 +291,7 @@
     if (t) t.addEventListener("click", function () { if (timer) stopTour(); else startTour(); });
     if (b) b.addEventListener("click", blfDemo);
     if (y) y.textContent = new Date().getFullYear();
-    revealOnScroll(); navShadow();
+    revealOnScroll(); navShadow(); themeToggle(); autoTour();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
